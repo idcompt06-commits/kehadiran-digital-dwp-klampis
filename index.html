@@ -188,6 +188,102 @@
         .animate-ring-ccw {
             animation: spin-ring-ccw 5.5s linear infinite;
         }
+
+        /* =========================================================
+           ATURAN CETAK PDF / DOKUMEN RESMI (A4 PORTRAIT PROFESIONAL)
+        ========================================================== */
+        @page {
+            size: A4 portrait;
+            margin: 14mm 15mm 16mm 15mm;
+        }
+        @media print {
+            html, body {
+                background: #FFFFFF !important;
+                color: #000000 !important;
+                font-size: 11pt !important;
+                overflow: visible !important;
+                height: auto !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            span.print-only {
+                display: inline !important;
+            }
+            #view-admin {
+                display: block !important;
+                max-width: 100% !important;
+                width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            #admin-panel-rekap {
+                display: block !important;
+            }
+            .print-container {
+                box-shadow: none !important;
+                border: none !important;
+                border-radius: 0 !important;
+                background: #FFFFFF !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .print-table-wrapper {
+                overflow: visible !important;
+                max-height: none !important;
+            }
+            table.official-print-table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+                font-size: 9.5pt !important;
+                margin-top: 6px !important;
+            }
+            table.official-print-table thead {
+                display: table-header-group !important;
+            }
+            table.official-print-table tr {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+            table.official-print-table th {
+                background-color: #E8F4F2 !important;
+                color: #0F3D36 !important;
+                border: 1px solid #1F2937 !important;
+                padding: 6px 8px !important;
+                font-weight: 700 !important;
+                text-transform: uppercase !important;
+                font-size: 8.5pt !important;
+            }
+            table.official-print-table td {
+                border: 1px solid #374151 !important;
+                padding: 5px 8px !important;
+                color: #000000 !important;
+                vertical-align: middle !important;
+            }
+            table.official-print-table tbody tr:nth-child(even) td {
+                background-color: #F9FAFB !important;
+            }
+            .print-sig-box {
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+            .print-sig-box img {
+                max-height: 36px !important;
+                width: auto !important;
+                margin: 0 auto !important;
+            }
+            .print-signature-block {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                margin-top: 22px !important;
+            }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-dwp-peach selection:text-white">
@@ -423,8 +519,9 @@
     <!-- =====================================================================
          KOP SURAT RESMI (HANYA MUNCUL SAAT DICETAK / PRINT PDF)
     ====================================================================== -->
-    <div class="hidden print-only px-4 pt-2 pb-4 border-b-4 border-double border-black mb-4">
-        <div class="flex items-center justify-center gap-4">
+    <div class="hidden print-only pb-3 mb-3">
+        <div class="flex items-center justify-between gap-3 pb-2.5 border-b-[3px] border-double border-black">
+            <!-- Logo DWP Kiri -->
             <svg class="w-16 h-16 shrink-0" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                     <clipPath id="dwp-inner-circle-print">
@@ -448,20 +545,47 @@
                 </g>
                 <g fill="#F8CA15" stroke="#D99B10" stroke-width="1.8">
                     <polygon points="100,94 74,64 100,87 126,64 104,92 138,103 103,98 100,136 97,98 62,103 96,92"/>
+                    <circle cx="74" cy="64" r="4.2"/>
+                    <circle cx="126" cy="64" r="4.2"/>
+                    <circle cx="138" cy="103" r="4.2"/>
+                    <circle cx="100" cy="136" r="4.2"/>
+                    <circle cx="62" cy="103" r="4.2"/>
                     <circle cx="100" cy="94" r="10"/>
                     <circle cx="100" cy="94" r="4.5" fill="#FFFFFF"/>
                 </g>
             </svg>
-            <div class="text-center">
-                <h2 class="font-serif text-lg font-extrabold uppercase tracking-wide">DHARMA WANITA PERSATUAN</h2>
-                <h3 class="font-serif text-base font-bold uppercase">KECAMATAN KLAMPIS</h3>
-                <p id="print-kop-address" class="text-xs mt-0.5">Sekretariat: Jl. Raya Klampis No. 01, Kecamatan Klampis, Kabupaten Bangkalan</p>
+
+            <!-- Teks Kop Tengah -->
+            <div class="text-center flex-1">
+                <h2 class="font-serif text-[15pt] font-extrabold uppercase tracking-wide leading-tight">DHARMA WANITA PERSATUAN</h2>
+                <h3 class="font-serif text-[13pt] font-bold uppercase tracking-wide leading-tight mt-0.5">KECAMATAN KLAMPIS</h3>
+                <p id="print-kop-address" class="text-[8.5pt] mt-1 leading-snug text-gray-800">Sekretariat: Jl. Raya Klampis No. 01, Kecamatan Klampis, Kabupaten Bangkalan</p>
             </div>
+
+            <!-- Penyeimbang Kanan agar Kop Tepat di Tengah -->
+            <div class="w-16 shrink-0"></div>
         </div>
-        <div class="mt-3 pt-2 border-t border-black text-left text-xs space-y-0.5">
-            <div class="text-center font-bold uppercase text-sm underline mb-1.5">DAFTAR HADIR KEGIATAN</div>
-            <div id="print-activity-title" class="font-bold">Kegiatan: -</div>
-            <div id="print-activity-meta">Hari/Tanggal: -</div>
+
+        <!-- Judul & Metadata Kegiatan Resmi -->
+        <div class="mt-3 text-left text-[9.5pt]">
+            <div class="text-center font-bold uppercase text-[11pt] underline tracking-wide mb-2.5">DAFTAR HADIR KEGIATAN</div>
+            <table class="w-full text-[9.5pt] mb-2">
+                <tr>
+                    <td class="w-32 font-semibold py-0.5">Nama Kegiatan</td>
+                    <td class="w-3 py-0.5">:</td>
+                    <td id="print-activity-title" class="font-bold py-0.5">-</td>
+                </tr>
+                <tr>
+                    <td class="font-semibold py-0.5">Hari / Tanggal</td>
+                    <td class="py-0.5">:</td>
+                    <td id="print-activity-date" class="py-0.5">-</td>
+                </tr>
+                <tr>
+                    <td class="font-semibold py-0.5">Waktu & Tempat</td>
+                    <td class="py-0.5">:</td>
+                    <td id="print-activity-place" class="py-0.5">-</td>
+                </tr>
+            </table>
         </div>
     </div>
 
@@ -1035,16 +1159,16 @@
                 </div>
 
                 <!-- Tabel Rekap -->
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
+                <div class="overflow-x-auto print-table-wrapper">
+                    <table class="w-full text-left border-collapse official-print-table">
                         <thead>
                             <tr class="bg-dwp-tealLight text-dwp-tealDark text-xs uppercase tracking-wider border-b border-gray-200">
                                 <th class="py-3 px-3 text-center w-10 font-bold">No</th>
                                 <th class="py-3 px-3 font-bold">Nama & Unsur / Jabatan</th>
-                                <th class="py-3 px-3 font-bold">Waktu</th>
-                                <th class="py-3 px-3 font-bold">Status</th>
+                                <th class="py-3 px-3 font-bold text-center w-24">Waktu</th>
+                                <th class="py-3 px-3 font-bold text-center w-20">Status</th>
                                 <th class="py-3 px-3 text-center font-bold no-print">Bukti Swafoto & GPS</th>
-                                <th class="py-3 px-3 text-center font-bold">TTD / Keterangan</th>
+                                <th class="py-3 px-3 text-center font-bold w-32">TTD / Keterangan</th>
                                 <th class="py-3 px-3 text-center font-bold no-print">Aksi</th>
                             </tr>
                         </thead>
@@ -1058,21 +1182,26 @@
                 </div>
             </div>
 
-            <!-- Kolom Pengesahan Pejabat (Hanya Muncul Saat Cetak / Print PDF) -->
-            <div class="hidden print-only mt-8 pt-4">
-                <div class="grid grid-cols-2 gap-8 text-center text-sm">
+            <!-- Ringkasan & Kolom Pengesahan Pejabat (Hanya Muncul Saat Cetak / Print PDF) -->
+            <div class="hidden print-only print-signature-block">
+                <div id="print-summary-bar" class="text-[9pt] font-semibold border border-gray-400 bg-gray-50 px-3 py-1.5 mb-5 flex justify-between">
+                    <span>Rekapitulasi Kehadiran:</span>
+                    <span id="print-summary-counts">Hadir: 0 | Izin: 0 | Sakit: 0 | Total: 0</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-8 text-center text-[9.5pt]">
                     <div>
                         <p>Mengetahui,</p>
                         <p class="font-bold">Ketua Dharma Wanita Persatuan</p>
                         <p class="font-bold">Kecamatan Klampis</p>
-                        <div class="h-20"></div>
+                        <div class="h-16"></div>
                         <p id="print-ketua-name" class="font-bold underline">Ny. Hj. Siti Aminah, S.Pd.</p>
                     </div>
                     <div>
                         <p id="print-date-location">Klampis, ........................................</p>
                         <p class="font-bold">Sekretaris,</p>
                         <p class="opacity-0">.</p>
-                        <div class="h-20"></div>
+                        <div class="h-16"></div>
                         <p id="print-sekretaris-name" class="font-bold underline">Ny. Dewi Lestari, S.Sos.</p>
                     </div>
                 </div>
@@ -1336,12 +1465,12 @@
                             <div>
                                 <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Status Kepegawaian</label>
                                 <input type="text" id="m-status-peg" placeholder="PNS / PPPK / Honorer"
-                                    class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:border-dwp-teal outline-none text-sm">
+                                    class="w-full px-3.5 py-2 rounded-xl border border-gray-300 focus:border-dwp-teal outline-none text-sm">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Jenis Pegawai / Jabatan</label>
                                 <input type="text" id="m-jenis-peg" placeholder="Guru / Tendik / Anggota"
-                                    class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:border-dwp-teal outline-none text-sm">
+                                    class="w-full px-3.5 py-2 rounded-xl border border-gray-300 focus:border-dwp-teal outline-none text-sm">
                             </div>
                         </div>
                         <button type="submit" class="w-full py-3 rounded-xl bg-dwp-teal hover:bg-dwp-tealDark text-white font-heading font-bold text-sm shadow-sm transition">
@@ -3505,14 +3634,15 @@ function doPost(e) {
                     <td class="py-3 px-3 text-center font-semibold text-gray-600 text-xs">${idx + 1}</td>
                     <td class="py-3 px-3">
                         <div class="font-bold text-gray-800 text-xs sm:text-sm">${escapeHtml(item.nama)}</div>
+                        ${item.nipNik ? `<div class="text-[10px] font-mono text-gray-600">${escapeHtml(item.nipNik)}</div>` : ''}
                         <div class="text-xs font-medium text-dwp-teal">${escapeHtml(item.unsur)}</div>
                         <div class="text-[11px] text-gray-400 no-print">${escapeHtml(evName)}</div>
                     </td>
-                    <td class="py-3 px-3 whitespace-nowrap">
+                    <td class="py-3 px-3 whitespace-nowrap text-center">
                         <div class="font-bold text-gray-800 text-xs">${escapeHtml(item.waktu)}</div>
                         <div class="text-[11px] text-gray-400">${escapeHtml(item.tanggal)}</div>
                     </td>
-                    <td class="py-3 px-3 whitespace-nowrap">
+                    <td class="py-3 px-3 whitespace-nowrap text-center">
                         <span class="print-only hidden font-bold text-xs">${item.status}</span>
                         <select onchange="updateAttendanceStatus(${item.id}, this.value)" class="no-print px-2.5 py-1 rounded-lg text-xs font-bold border outline-none cursor-pointer ${getStatusSelectStyle(item.status)}">
                             <option value="Hadir" ${item.status === 'Hadir' ? 'selected' : ''}>Hadir</option>
@@ -3530,7 +3660,7 @@ function doPost(e) {
                     </td>
                     <td class="py-3 px-3 text-center">
                         ${item.signature
-                            ? `<button type="button" onclick="openSigModal(${item.id})" class="inline-block bg-white border border-gray-200 rounded-lg p-1">
+                            ? `<button type="button" onclick="openSigModal(${item.id})" class="print-sig-box inline-block bg-white border border-gray-200 rounded-lg p-1">
                                    <img src="${item.signature}" alt="TTD" class="h-9 w-20 object-contain mx-auto">
                                </button>`
                             : `<span class="text-xs text-gray-600 italic">${escapeHtml(item.keterangan || '-')}</span>`}
@@ -3667,12 +3797,22 @@ function doPost(e) {
 
             document.getElementById('print-kop-address').textContent = kopSettings.alamat;
             document.getElementById('print-activity-title').textContent = selectedEv
-                ? `Kegiatan: ${selectedEv.nama}`
-                : "Kegiatan: Rekapitulasi Seluruh Kegiatan DWP Kec. Klampis";
+                ? selectedEv.nama
+                : "Rekapitulasi Seluruh Kegiatan DWP Kec. Klampis";
 
-            document.getElementById('print-activity-meta').textContent = selectedEv
-                ? `Hari/Tanggal: ${formatDateIndo(selectedEv.tanggal)} | Pukul: ${selectedEv.waktu} | Tempat: ${selectedEv.tempat}`
-                : `Dicetak pada: ${new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`;
+            document.getElementById('print-activity-date').textContent = selectedEv
+                ? formatDateIndo(selectedEv.tanggal)
+                : new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+            document.getElementById('print-activity-place').textContent = selectedEv
+                ? `${selectedEv.waktu} • Bertempat di ${selectedEv.tempat}`
+                : "Kecamatan Klampis, Kabupaten Bangkalan";
+
+            const hadirCount = data.filter(d => d.status === 'Hadir').length;
+            const izinCount = data.filter(d => d.status === 'Izin').length;
+            const sakitCount = data.filter(d => d.status === 'Sakit').length;
+            document.getElementById('print-summary-counts').textContent =
+                `Hadir: ${hadirCount} Orang  |  Izin: ${izinCount} Orang  |  Sakit: ${sakitCount} Orang  |  Total: ${data.length} Orang`;
 
             document.getElementById('print-ketua-name').textContent = kopSettings.ketua;
             document.getElementById('print-sekretaris-name').textContent = kopSettings.sekretaris;
