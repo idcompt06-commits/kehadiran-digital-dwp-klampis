@@ -174,9 +174,113 @@
                 font-size: inherit;
             }
         }
+        @keyframes spin-ring-cw {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes spin-ring-ccw {
+            0% { transform: rotate(360deg); }
+            100% { transform: rotate(0deg); }
+        }
+        .animate-ring-cw {
+            animation: spin-ring-cw 3.8s linear infinite;
+        }
+        .animate-ring-ccw {
+            animation: spin-ring-ccw 5.5s linear infinite;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-dwp-peach selection:text-white">
+
+    <!-- =====================================================================
+         POPUP SAMBUTAN & MOTIVASI DWP (LOGO + ANIMASI CINCIN + DURASI 5 DETIK)
+    ====================================================================== -->
+    <div id="welcome-motivation-modal" onclick="closeWelcomePopup()" class="hidden fixed inset-0 z-[60] bg-gray-950/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 no-print transition-opacity duration-300">
+        <div onclick="event.stopPropagation()" class="relative bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border-2 border-dwp-gold/70 text-center">
+            <!-- Header Gradasi & Ornamen -->
+            <div class="bg-gradient-to-br from-dwp-tealDark via-dwp-teal to-dwp-peach pt-7 pb-14 px-5 relative">
+                <span class="inline-block px-3 py-0.5 rounded-full bg-white/20 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-amber-100">
+                    Dharma Wanita Persatuan Kec. Klampis
+                </span>
+                <button type="button" onclick="closeWelcomePopup()" aria-label="Tutup Sambutan" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-black/25 hover:bg-black/40 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Logo DWP di Tengah Atas dengan Animasi Cincin Memutari Logo -->
+            <div class="relative -mt-12 mx-auto w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center">
+                <!-- Cincin Luar Berputar Searah Jarum Jam -->
+                <div class="absolute inset-0 rounded-full border-[3.5px] border-dashed border-dwp-gold animate-ring-cw shadow-md"></div>
+                <!-- Cincin Dalam Berputar Berlawanan Arah -->
+                <div class="absolute inset-1.5 rounded-full border-[3px] border-transparent border-t-dwp-teal border-b-dwp-peach animate-ring-ccw"></div>
+                <!-- Wadah Logo Resmi DWP -->
+                <div class="relative w-22 h-22 sm:w-24 sm:h-24 rounded-full bg-white p-1.5 shadow-xl border-2 border-dwp-gold flex items-center justify-center">
+                    <svg class="w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Resmi Dharma Wanita Persatuan">
+                        <defs>
+                            <clipPath id="dwp-inner-circle-popup">
+                                <circle cx="100" cy="100" r="74"/>
+                            </clipPath>
+                        </defs>
+                        <circle cx="100" cy="100" r="97" fill="#234E24"/>
+                        <g clip-path="url(#dwp-inner-circle-popup)">
+                            <rect x="20" y="20" width="160" height="80" fill="#8E1D1E"/>
+                            <rect x="20" y="100" width="160" height="80" fill="#F8F8F8"/>
+                        </g>
+                        <circle cx="100" cy="100" r="76" fill="none" stroke="#E5B622" stroke-width="6" stroke-dasharray="9 4"/>
+                        <g fill="#FFFFFF" stroke="#E5B622" stroke-width="2.6" stroke-linejoin="round">
+                            <path d="M 100 156 Q 89 151 78 155 L 78 182 Q 89 178 100 183 Z"/>
+                            <path d="M 100 156 Q 111 151 122 155 L 122 182 Q 111 178 100 183 Z"/>
+                            <path d="M 100 94 C 85 78 86 58 100 47 C 114 58 115 78 100 94 Z"/>
+                            <path d="M 100 94 C 85 78 86 58 100 47 C 114 58 115 78 100 94 Z" transform="rotate(72 100 94)"/>
+                            <path d="M 100 94 C 85 78 86 58 100 47 C 114 58 115 78 100 94 Z" transform="rotate(144 100 94)"/>
+                            <path d="M 100 94 C 85 78 86 58 100 47 C 114 58 115 78 100 94 Z" transform="rotate(216 100 94)"/>
+                            <path d="M 100 94 C 85 78 86 58 100 47 C 114 58 115 78 100 94 Z" transform="rotate(288 100 94)"/>
+                        </g>
+                        <g fill="#F8CA15" stroke="#D99B10" stroke-width="1.8">
+                            <polygon points="100,94 74,64 100,87 126,64 104,92 138,103 103,98 100,136 97,98 62,103 96,92"/>
+                            <circle cx="74" cy="64" r="4.2"/>
+                            <circle cx="126" cy="64" r="4.2"/>
+                            <circle cx="138" cy="103" r="4.2"/>
+                            <circle cx="100" cy="136" r="4.2"/>
+                            <circle cx="62" cy="103" r="4.2"/>
+                            <circle cx="100" cy="94" r="10"/>
+                            <circle cx="100" cy="94" r="4.5" fill="#FFFFFF"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Kata Motivasi & Tombol Lanjut -->
+            <div class="px-5 sm:px-7 pt-3 pb-6 space-y-4">
+                <div>
+                    <h3 class="font-heading text-base sm:text-lg font-extrabold text-dwp-tealDark">
+                        Selamat Datang & Selamat Mengabdi
+                    </h3>
+                    <div class="w-12 h-1 bg-gradient-to-r from-dwp-teal to-dwp-peach rounded-full mx-auto mt-1.5"></div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-gradient-to-br from-dwp-peachLight/70 to-dwp-tealLight/60 border border-dwp-gold/30 relative">
+                    <i class="fa-solid fa-quote-left text-dwp-peach/30 text-2xl absolute top-2.5 left-3"></i>
+                    <p id="popup-motivation-quote" class="font-serif italic text-gray-800 text-sm sm:text-base leading-relaxed px-3">
+                        "Perempuan berdaya, keluarga sejahtera, Dharma Wanita Persatuan Kecamatan Klampis siap berkarya untuk negeri."
+                    </p>
+                </div>
+
+                <!-- Indikator Hitung Mundur & Progress Bar -->
+                <div class="space-y-2">
+                    <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                        <div id="popup-progress-bar" class="h-full bg-gradient-to-r from-dwp-teal to-dwp-peach rounded-full transition-all duration-100" style="width: 100%;"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-gray-500">
+                        <span id="popup-countdown-text">Menutup otomatis dalam 5 detik...</span>
+                        <button type="button" onclick="closeWelcomePopup()" class="font-bold text-dwp-teal hover:text-dwp-tealDark">
+                            Lanjut Presensi &rarr;
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Notifikasi Toast Melayang -->
     <div id="toast-container" class="fixed top-4 right-4 left-4 md:left-auto md:w-96 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
@@ -455,7 +559,7 @@
                                 <i class="fa-regular fa-user"></i>
                             </span>
                             <select id="select-anggota" onchange="handleAnggotaSelectChange()" disabled
-                                class="w-full pl-10 pr-10 py-3 rounded-xl border border-gray-300 focus:border-dwp-teal focus:ring-2 focus:ring-dwp-teal/20 outline-none transition text-sm bg-gray-50/50 focus:bg-white appearance-none disabled:opacity-60 disabled:cursor-not-allowed">
+                                class="w-full pl-10 pr-10 py-3 rounded-xl border border-gray-300 focus:border-dwp-teal focus:ring-2 focus:ring-dwp-teal/20 outline-none transition text-sm bg-gray-50/50 focus:bg-white disabled:opacity-60 disabled:cursor-not-allowed appearance-none">
                                 <option value="">-- Pilih Lembaga Terlebih Dahulu --</option>
                             </select>
                             <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-400 pointer-events-none">
@@ -463,16 +567,24 @@
                             </span>
                         </div>
 
-                        <!-- Info Jabatan DWP Otomatis -->
-                        <div id="anggota-jabatan-badge" class="hidden mt-2 px-3 py-2 rounded-xl bg-dwp-tealLight/70 border border-dwp-teal/20 text-xs text-dwp-tealDark flex items-center gap-2">
-                            <i class="fa-solid fa-id-badge text-dwp-teal"></i>
-                            <span id="anggota-jabatan-text" class="font-semibold">Jabatan DWP: -</span>
+                        <!-- Info Jabatan DWP & NIP/NIK Otomatis -->
+                        <div id="anggota-jabatan-badge" class="hidden mt-2 p-3 rounded-xl bg-dwp-tealLight/70 border border-dwp-teal/20 text-xs text-dwp-tealDark space-y-1">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-id-badge text-dwp-teal shrink-0"></i>
+                                <span id="anggota-jabatan-text" class="font-semibold">Jabatan DWP: -</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-gray-700">
+                                <i class="fa-solid fa-address-card text-dwp-peach shrink-0"></i>
+                                <span id="anggota-nip-nik-text" class="font-mono font-bold">NIP/NIK: -</span>
+                            </div>
                         </div>
 
                         <!-- Input Nama Manual (Hanya muncul jika memilih "Nama Tidak Ada di Daftar / Manual") -->
                         <div id="manual-anggota-wrapper" class="hidden mt-2 space-y-2 p-3 rounded-xl bg-dwp-peachLight/30 border border-dwp-peach/40">
                             <input type="text" id="input-nama-manual" placeholder="Ketik Nama Lengkap & Gelar (mis. Ny. Siti Aminah)..."
                                 class="w-full px-3.5 py-2.5 rounded-xl border border-dwp-peach focus:border-dwp-peachDark outline-none text-sm bg-white">
+                            <input type="text" id="input-nip-nik-manual" placeholder="NIP / NIK (opsional)..."
+                                class="w-full px-3.5 py-2 rounded-xl border border-gray-300 focus:border-dwp-teal outline-none text-xs bg-white font-mono">
                             <input type="text" id="input-jabatan-manual" placeholder="Jabatan / Keterangan (opsional, mis. Perwakilan / Pengganti)..."
                                 class="w-full px-3.5 py-2 rounded-xl border border-gray-300 focus:border-dwp-teal outline-none text-xs bg-white">
                         </div>
@@ -545,7 +657,7 @@
                                 <i class="fa-solid fa-camera"></i> Ambil Swafoto
                             </button>
                             <button type="button" id="btn-retake-selfie" onclick="retakeSelfie()" class="hidden flex-1 py-2.5 px-4 rounded-xl bg-gray-700 hover:bg-gray-800 text-white font-bold text-xs shadow-xs transition flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-rotate-right"></i> Foto Ulang
+                                <i class="fa-solid fa-rotate-left"></i> Ulangi Foto
                             </button>
                         </div>
                     </div>
@@ -553,18 +665,18 @@
                     <!-- 5. Kanvas Tanda Tangan Digital -->
                     <div>
                         <div class="flex items-center justify-between mb-1.5">
-                            <label class="text-sm font-semibold text-gray-700">
+                            <label class="block text-sm font-semibold text-gray-700">
                                 Tanda Tangan Digital <span class="text-red-500">*</span>
                             </label>
                             <button type="button" onclick="clearSignature()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 rounded-lg transition flex items-center gap-1">
-                                <i class="fa-solid fa-rotate-left"></i> Hapus TTD
+                                <i class="fa-solid fa-eraser"></i> Hapus TTD
                             </button>
                         </div>
-                        <div class="relative rounded-2xl border-2 border-dashed border-gray-300 bg-white overflow-hidden focus-within:border-dwp-teal transition">
-                            <canvas id="signature-pad" class="w-full h-36 block"></canvas>
-                            <div id="signature-placeholder" class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-gray-400">
-                                <i class="fa-solid fa-pen-nib text-xl mb-1 opacity-50"></i>
-                                <span class="text-xs">Goreskan tanda tangan di kotak ini</span>
+                        <div class="relative rounded-2xl border-2 border-dashed border-gray-300 bg-gray-50/70 overflow-hidden hover:border-dwp-teal transition">
+                            <canvas id="signature-pad" class="w-full h-36 sm:h-40 block cursor-crosshair touch-none"></canvas>
+                            <div id="signature-placeholder" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-gray-400 text-xs">
+                                <i class="fa-solid fa-signature text-xl mb-1 opacity-50"></i>
+                                <span>Goreskan tanda tangan di sini (jari / stylus / mouse)</span>
                             </div>
                         </div>
                     </div>
@@ -1087,6 +1199,67 @@
                     </form>
                 </div>
 
+                <!-- Pengaturan Popup Sambutan, Kata Motivasi & Durasi Tampil -->
+                <div class="bg-white rounded-3xl shadow-md border border-dwp-gold/30 overflow-hidden">
+                    <div class="bg-gradient-to-r from-amber-50 to-dwp-peachLight px-6 py-4 border-b border-dwp-gold/25 flex items-center justify-between">
+                        <h3 class="font-heading font-bold text-gray-800 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-sparkles text-dwp-gold"></i> Pengaturan Popup & Motivasi
+                        </h3>
+                        <button type="button" onclick="showWelcomePopup(true)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 text-dwp-tealDark border border-dwp-teal/30 text-[11px] font-bold shadow-2xs transition">
+                            <i class="fa-solid fa-eye mr-1"></i> Pratinjau
+                        </button>
+                    </div>
+                    <form id="popup-settings-form" class="p-5 space-y-3.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Status Popup Awal</label>
+                                <select id="set-popup-enabled" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 focus:border-dwp-teal outline-none text-sm bg-white">
+                                    <option value="true">Aktif (Tampil Saat Dibuka)</option>
+                                    <option value="false">Nonaktif</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Durasi Tampil (Detik)</label>
+                                <input type="number" id="set-popup-duration" min="2" max="60" value="5" required
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-dwp-teal outline-none text-sm font-bold text-center">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Mode Kata Motivasi</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="popup_quote_mode" value="auto" checked onchange="togglePopupQuoteModeUI()" class="peer sr-only">
+                                    <div class="py-2.5 px-3 text-center rounded-xl border-2 border-gray-200 peer-checked:border-dwp-teal peer-checked:bg-dwp-tealLight/60 font-bold text-xs text-gray-700 peer-checked:text-dwp-tealDark transition">
+                                        <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Generate Otomatis
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="popup_quote_mode" value="manual" onchange="togglePopupQuoteModeUI()" class="peer sr-only">
+                                    <div class="py-2.5 px-3 text-center rounded-xl border-2 border-gray-200 peer-checked:border-dwp-peach peer-checked:bg-dwp-peachLight/60 font-bold text-xs text-gray-700 peer-checked:text-dwp-peachDark transition">
+                                        <i class="fa-solid fa-pen-nib mr-1"></i> Input Manual
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="popup-manual-quote-box" class="hidden space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <label class="block text-xs font-bold uppercase text-gray-600">Teks Kata Motivasi Manual</label>
+                                <button type="button" onclick="fillRandomMotivationToInput()" class="text-[11px] font-bold text-dwp-teal hover:underline">
+                                    <i class="fa-solid fa-shuffle mr-0.5"></i> Isi Contoh Acak
+                                </button>
+                            </div>
+                            <textarea id="set-popup-manual-text" rows="3" placeholder="Tuliskan kata-kata motivasi atau pesan sambutan Ketua DWP Kecamatan Klampis..."
+                                class="w-full px-3.5 py-2 rounded-xl border border-gray-300 focus:border-dwp-teal outline-none text-sm"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-dwp-teal hover:bg-dwp-tealDark text-white font-heading font-bold text-sm shadow-sm transition">
+                            Simpan Pengaturan Popup
+                        </button>
+                    </form>
+                </div>
+
                 <!-- Form Tambah Anggota Master & Upload Excel -->
                 <div class="bg-white rounded-3xl shadow-md border border-gray-100 overflow-hidden">
                     <div class="bg-dwp-tealLight px-6 py-4 border-b border-dwp-teal/20 flex items-center justify-between">
@@ -1426,7 +1599,7 @@
         const KEYS = {
             EVENTS: 'dwp_klampis_events_v3',
             ATTENDANCE: 'dwp_klampis_attendance_v3',
-            MEMBERS: 'dwp_klampis_members_v4',
+            MEMBERS: 'dwp_klampis_members_v5',
             SETTINGS: 'dwp_klampis_settings_v3'
         };
 
@@ -1436,8 +1609,23 @@
         let kopSettings = {
             ketua: "Ny. Hj. Siti Aminah, S.Pd.",
             sekretaris: "Ny. Dewi Lestari, S.Sos.",
-            alamat: "Sekretariat: Jl. Raya Klampis No. 01, Kecamatan Klampis, Kabupaten Bangkalan"
+            alamat: "Sekretariat: Jl. Raya Klampis No. 01, Kecamatan Klampis, Kabupaten Bangkalan",
+            popupEnabled: true,
+            popupDuration: 5,
+            popupMode: "auto",
+            popupManualText: "Perempuan berdaya, keluarga sejahtera, Dharma Wanita Persatuan Kecamatan Klampis siap berkarya untuk negeri."
         };
+
+        const AUTO_MOTIVATION_QUOTES = [
+            "Perempuan berdaya, keluarga sejahtera, Dharma Wanita Persatuan Kecamatan Klampis siap berkarya untuk negeri.",
+            "Kebersamaan dan ketulusan pengabdian kita hari ini adalah fondasi ketahanan keluarga dan kemajuan Kecamatan Klampis.",
+            "Jadilah perempuan yang cerdas, santun, dan inspiratif—menguatkan keluarga serta memberi manfaat bagi sesama.",
+            "Sinergi, silaturahmi, dan semangat gotong royong menjadikan Dharma Wanita Persatuan semakin bermakna.",
+            "Langkah kecil penuh keikhlasan dalam berorganisasi akan melahirkan perubahan besar bagi masyarakat.",
+            "Perempuan hebat bukan hanya tangguh bagi keluarganya, tetapi juga menjadi cahaya kebaikan bagi lingkungannya."
+        ];
+
+        let popupTimerInterval = null;
 
         let activePrimaryEvent = null;
         let isAdminAuthenticated = false;
@@ -1750,6 +1938,11 @@
             populateLembagaDropdown();
             startWatchingGPS();
             if (isAdminAuthenticated) renderAdminAll();
+
+            // Tampilkan Popup Sambutan & Motivasi DWP saat web dibuka
+            if (kopSettings.popupEnabled !== false) {
+                showWelcomePopup(false);
+            }
         };
 
         function loadAllData() {
@@ -1759,13 +1952,78 @@
             const rawSet = localStorage.getItem(KEYS.SETTINGS);
             const rawTrial = localStorage.getItem('dwp_klampis_trial_mode');
 
+            // Bersihkan cache lama v4 jika masih tersimpan di browser
+            if (localStorage.getItem('dwp_klampis_members_v4')) {
+                localStorage.removeItem('dwp_klampis_members_v4');
+            }
+
             eventsList = rawEvents ? JSON.parse(rawEvents) : getInitialEvents();
             membersList = rawMembers ? JSON.parse(rawMembers) : getInitialMembers();
             attendanceList = rawAtt ? JSON.parse(rawAtt) : getInitialAttendance();
-            if (rawSet) kopSettings = JSON.parse(rawSet);
+            if (rawSet) {
+                kopSettings = { ...kopSettings, ...JSON.parse(rawSet) };
+            }
             if (rawTrial !== null) globalTrialMode = rawTrial === 'true';
 
             saveLocalCacheOnly();
+        }
+
+        // --- POPUP SAMBUTAN, KATA MOTIVASI & ANIMASI CINCIN ---
+        function getActiveMotivationQuote() {
+            if (kopSettings.popupMode === 'manual' && (kopSettings.popupManualText || '').trim() !== '') {
+                return kopSettings.popupManualText.trim();
+            }
+            const idx = Math.floor(Math.random() * AUTO_MOTIVATION_QUOTES.length);
+            return AUTO_MOTIVATION_QUOTES[idx];
+        }
+
+        function showWelcomePopup(isPreview = false) {
+            const modal = document.getElementById('welcome-motivation-modal');
+            const quoteEl = document.getElementById('popup-motivation-quote');
+            const countdownEl = document.getElementById('popup-countdown-text');
+            const progressBar = document.getElementById('popup-progress-bar');
+
+            if (!modal) return;
+
+            if (popupTimerInterval) {
+                clearInterval(popupTimerInterval);
+                popupTimerInterval = null;
+            }
+
+            const durationSec = Math.max(2, Math.min(60, parseInt(kopSettings.popupDuration, 10) || 5));
+            quoteEl.textContent = `"${getActiveMotivationQuote()}"`;
+            progressBar.style.width = '100%';
+            countdownEl.textContent = `Menutup otomatis dalam ${durationSec} detik...`;
+
+            modal.classList.remove('hidden');
+
+            const totalMs = durationSec * 1000;
+            const startTime = Date.now();
+
+            popupTimerInterval = setInterval(() => {
+                const elapsed = Date.now() - startTime;
+                const remainingMs = Math.max(0, totalMs - elapsed);
+                const remainingSec = Math.ceil(remainingMs / 1000);
+                const pct = Math.max(0, (remainingMs / totalMs) * 100);
+
+                progressBar.style.width = `${pct}%`;
+                countdownEl.textContent = remainingSec > 0
+                    ? `Menutup otomatis dalam ${remainingSec} detik...`
+                    : 'Menutup...';
+
+                if (remainingMs <= 0) {
+                    closeWelcomePopup();
+                }
+            }, 100);
+        }
+
+        function closeWelcomePopup() {
+            if (popupTimerInterval) {
+                clearInterval(popupTimerInterval);
+                popupTimerInterval = null;
+            }
+            const modal = document.getElementById('welcome-motivation-modal');
+            if (modal) modal.classList.add('hidden');
         }
 
         // --- 10. DROPDOWN BERJENJANG: PILIH LEMBAGA -> OTOMATIS MUNCUL NAMA ANGGOTA ---
@@ -1774,11 +2032,11 @@
             if (!selLembaga) return;
             const currentVal = selLembaga.value;
 
-            // Kumpulkan daftar unik nama lembaga secara terurut
+            // Kumpulkan daftar unik nama lembaga hanya dari database anggota aktif
             const lembagaSet = new Set();
             membersList.forEach(m => {
-                const lemb = (m.lembaga || m.unsur || '').trim();
-                if (lemb) lembagaSet.add(lemb);
+                const lemb = (m.lembaga || '').trim();
+                if (lemb && lemb !== 'LAINNYA') lembagaSet.add(lemb);
             });
             const sortedLembaga = Array.from(lembagaSet).sort((a, b) => a.localeCompare(b, 'id'));
 
@@ -1789,11 +2047,6 @@
                 opt.textContent = lemb;
                 selLembaga.appendChild(opt);
             });
-
-            const optLain = document.createElement('option');
-            optLain.value = 'LAINNYA';
-            optLain.textContent = '✏️ Lembaga Lainnya (Tidak Ada di Daftar)...';
-            selLembaga.appendChild(optLain);
 
             if (currentVal && Array.from(selLembaga.options).some(o => o.value === currentVal)) {
                 selLembaga.value = currentVal;
@@ -1809,29 +2062,18 @@
 
             jabatanBadge.classList.add('hidden');
             manualWrapper.classList.add('hidden');
+            customLembaga.classList.add('hidden');
 
             if (!lembagaVal) {
-                customLembaga.classList.add('hidden');
                 selAnggota.innerHTML = '<option value="">-- Pilih Lembaga Terlebih Dahulu --</option>';
                 selAnggota.disabled = true;
                 return;
             }
 
-            if (lembagaVal === 'LAINNYA') {
-                customLembaga.classList.remove('hidden');
-                customLembaga.focus();
-                selAnggota.innerHTML = '<option value="MANUAL">✏️ Isi Nama Peserta Secara Manual</option>';
-                selAnggota.value = 'MANUAL';
-                selAnggota.disabled = false;
-                manualWrapper.classList.remove('hidden');
-                return;
-            }
-
-            customLembaga.classList.add('hidden');
             selAnggota.disabled = false;
 
             const filteredMembers = membersList.filter(m =>
-                (m.lembaga || m.unsur || '').trim().toLowerCase() === lembagaVal.toLowerCase()
+                (m.lembaga || '').trim().toLowerCase() === lembagaVal.toLowerCase()
             );
 
             selAnggota.innerHTML = '<option value="">-- Pilih Nama Anggota (' + filteredMembers.length + ' Orang) --</option>';
@@ -1858,6 +2100,7 @@
             const anggotaVal = document.getElementById('select-anggota').value;
             const jabatanBadge = document.getElementById('anggota-jabatan-badge');
             const jabatanText = document.getElementById('anggota-jabatan-text');
+            const nipNikText = document.getElementById('anggota-nip-nik-text');
             const manualWrapper = document.getElementById('manual-anggota-wrapper');
 
             if (!anggotaVal) {
@@ -1876,7 +2119,30 @@
             manualWrapper.classList.add('hidden');
             const member = membersList.find(m => m.id === anggotaVal);
             if (member) {
-                jabatanText.textContent = `Jabatan DWP: ${member.jabatan || 'ANGGOTA'}`;
+                const statusPeg = (member.statusKepegawaian || '').trim();
+                const jabLabel = member.jabatan || member.jenisPegawai || 'ANGGOTA';
+                jabatanText.textContent = statusPeg
+                    ? `Status: ${statusPeg} • ${jabLabel}`
+                    : `Jabatan / Jenis: ${jabLabel}`;
+
+                const hasNip = member.nip && member.nip !== '-' && member.nip.trim() !== '';
+                const hasNik = member.nik && member.nik !== '-' && member.nik.trim() !== '';
+                const statusLower = statusPeg.toLowerCase();
+
+                let identitasStr = '';
+                if ((statusLower.includes('pns') || statusLower.includes('pppk') || statusLower.includes('asn')) && hasNip) {
+                    identitasStr = `NIP: ${member.nip}`;
+                } else if (hasNip && !hasNik) {
+                    identitasStr = `NIP: ${member.nip}`;
+                } else if (hasNik) {
+                    identitasStr = `NIK: ${member.nik}`;
+                } else if (hasNip) {
+                    identitasStr = `NIP: ${member.nip}`;
+                } else {
+                    identitasStr = `NIP/NIK: Belum tercantum di database`;
+                }
+
+                nipNikText.textContent = identitasStr;
                 jabatanBadge.classList.remove('hidden');
             }
         }
@@ -2565,6 +2831,7 @@ function doPost(e) {
                     </td>
                     <td class="py-3 px-2.5 sm:px-3 min-w-[140px]">
                         <div class="font-bold text-gray-800 text-xs sm:text-sm leading-snug">${escapeHtml(item.nama)}</div>
+                        ${item.nipNik ? `<div class="text-[10px] sm:text-[11px] font-mono font-semibold text-gray-500">${escapeHtml(item.nipNik)}</div>` : ''}
                         <div class="text-[11px] sm:text-xs text-dwp-teal font-medium leading-snug">${escapeHtml(item.unsur)}</div>
                         <div class="sm:hidden mt-1 flex flex-wrap items-center gap-1.5 text-[10px]">
                             <span class="font-semibold text-gray-600">${escapeHtml(item.waktu)}</span>
@@ -2598,8 +2865,8 @@ function doPost(e) {
             if (val === 'LAINNYA') {
                 custom.classList.remove('hidden');
                 custom.focus();
-            } else {
-                custom.classList.add('hidden');
+                if (nipNikText) nipNikText.textContent = identitasStr;
+                jabatanBadge.classList.remove('hidden');
             }
         }
 
@@ -2767,15 +3034,7 @@ function doPost(e) {
                 return;
             }
 
-            let lembagaFinal = lembagaVal === 'LAINNYA'
-                ? document.getElementById('input-lembaga-custom').value.trim()
-                : lembagaVal;
-
-            if (!lembagaFinal) {
-                showToast("Mohon tuliskan Nama Lembaga / Instansi asal Anda.", "error");
-                document.getElementById('input-lembaga-custom').focus();
-                return;
-            }
+            const lembagaFinal = lembagaVal;
 
             if (!anggotaVal) {
                 showToast("Mohon pilih Nama Anggota atau pilih opsi Isi Manual.", "error");
@@ -2785,10 +3044,12 @@ function doPost(e) {
 
             let nama = '';
             let unsur = '';
+            let nipNikRecorded = '';
 
             if (anggotaVal === 'MANUAL') {
                 nama = document.getElementById('input-nama-manual').value.trim();
                 const jabManual = document.getElementById('input-jabatan-manual').value.trim();
+                nipNikRecorded = (document.getElementById('input-nip-nik-manual')?.value || '').trim();
                 if (!nama) {
                     showToast("Mohon ketik Nama Lengkap & Gelar pada kolom manual.", "error");
                     document.getElementById('input-nama-manual').focus();
@@ -2803,6 +3064,14 @@ function doPost(e) {
                 }
                 nama = member.nama;
                 unsur = member.jabatan ? `${lembagaFinal} (${member.jabatan})` : lembagaFinal;
+                const statusLower = (member.statusKepegawaian || '').toLowerCase();
+                if ((statusLower.includes('pns') || statusLower.includes('pppk') || statusLower.includes('asn')) && member.nip && member.nip !== '-') {
+                    nipNikRecorded = `NIP: ${member.nip}`;
+                } else if (member.nik && member.nik !== '-') {
+                    nipNikRecorded = `NIK: ${member.nik}`;
+                } else if (member.nip && member.nip !== '-') {
+                    nipNikRecorded = `NIP: ${member.nip}`;
+                }
             }
 
             if (!capturedSelfieDataUrl) {
@@ -2822,6 +3091,7 @@ function doPost(e) {
                 id: Date.now(),
                 eventId: activePrimaryEvent.id,
                 nama,
+                nipNik: nipNikRecorded,
                 unsur,
                 status: "Hadir",
                 keterangan: "",
@@ -2846,6 +3116,7 @@ function doPost(e) {
             document.getElementById('anggota-jabatan-badge').classList.add('hidden');
             document.getElementById('manual-anggota-wrapper').classList.add('hidden');
             document.getElementById('input-nama-manual').value = '';
+            if (document.getElementById('input-nip-nik-manual')) document.getElementById('input-nip-nik-manual').value = '';
             document.getElementById('input-jabatan-manual').value = '';
             clearSignature();
 
@@ -3462,7 +3733,51 @@ function doPost(e) {
             document.getElementById('set-ketua').value = kopSettings.ketua;
             document.getElementById('set-sekretaris').value = kopSettings.sekretaris;
             document.getElementById('set-alamat').value = kopSettings.alamat;
+
+            // Muat pengaturan popup & motivasi
+            document.getElementById('set-popup-enabled').value = kopSettings.popupEnabled !== false ? 'true' : 'false';
+            document.getElementById('set-popup-duration').value = parseInt(kopSettings.popupDuration, 10) || 5;
+            const modeVal = kopSettings.popupMode === 'manual' ? 'manual' : 'auto';
+            const radio = document.querySelector(`input[name="popup_quote_mode"][value="${modeVal}"]`);
+            if (radio) radio.checked = true;
+            document.getElementById('set-popup-manual-text').value = kopSettings.popupManualText || '';
+            togglePopupQuoteModeUI();
         }
+
+        function togglePopupQuoteModeUI() {
+            const selectedMode = document.querySelector('input[name="popup_quote_mode"]:checked')?.value || 'auto';
+            const manualBox = document.getElementById('popup-manual-quote-box');
+            if (!manualBox) return;
+            if (selectedMode === 'manual') manualBox.classList.remove('hidden');
+            else manualBox.classList.add('hidden');
+        }
+
+        function fillRandomMotivationToInput() {
+            const randomQuote = AUTO_MOTIVATION_QUOTES[Math.floor(Math.random() * AUTO_MOTIVATION_QUOTES.length)];
+            document.getElementById('set-popup-manual-text').value = randomQuote;
+        }
+
+        document.getElementById('popup-settings-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const enabled = document.getElementById('set-popup-enabled').value === 'true';
+            const duration = Math.max(2, Math.min(60, parseInt(document.getElementById('set-popup-duration').value, 10) || 5));
+            const mode = document.querySelector('input[name="popup_quote_mode"]:checked')?.value || 'auto';
+            const manualText = document.getElementById('set-popup-manual-text').value.trim();
+
+            if (mode === 'manual' && !manualText) {
+                showToast("Mohon isi teks kata motivasi manual atau pilih mode Generate Otomatis.", "error");
+                document.getElementById('set-popup-manual-text').focus();
+                return;
+            }
+
+            kopSettings.popupEnabled = enabled;
+            kopSettings.popupDuration = duration;
+            kopSettings.popupMode = mode;
+            if (manualText) kopSettings.popupManualText = manualText;
+
+            saveAllData();
+            showToast(`Pengaturan Popup (${duration} detik) berhasil disimpan!`, "success");
+        });
 
         document.getElementById('kop-settings-form').addEventListener('submit', function (e) {
             e.preventDefault();
