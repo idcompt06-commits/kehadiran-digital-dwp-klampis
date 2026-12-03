@@ -64,6 +64,10 @@
         .font-aptos-doc {
             font-family: 'Aptos', 'Aptos Body', 'Calibri', 'Segoe UI', Arial, sans-serif !important;
         }
+        .st-page-break {
+            page-break-before: always;
+            break-before: page;
+        }
         @media screen and (max-width: 768px) {
             input[type="text"],
             input[type="number"],
@@ -109,7 +113,7 @@
 
         /* =========================================================
            TAMPILAN KHUSUS CETAK DOKUMEN / PDF RESMI A4
-           (Mendukung Cetak Daftar Hadir & Cetak Surat Tugas Kolektif)
+           (Mendukung Cetak Daftar Hadir & Cetak Surat Tugas + Lampiran Terpisah)
         ========================================================= */
         @media print {
             @page {
@@ -145,7 +149,7 @@
                 display: none !important;
             }
 
-            /* Mode Cetak Surat Tugas Kolektif */
+            /* Mode Cetak Surat Tugas & Lampiran Terpisah */
             body.printing-surat-tugas #superadmin-view,
             body.printing-surat-tugas #print-kop-header {
                 display: none !important;
@@ -169,12 +173,22 @@
                 padding: 0 !important;
                 background: #ffffff !important;
                 overflow: visible !important;
+                display: block !important;
             }
-            body.printing-surat-tugas #surat-tugas-sheet {
+            body.printing-surat-tugas .st-a4-page {
                 padding: 0 !important;
+                margin: 0 !important;
                 border: none !important;
                 box-shadow: none !important;
                 max-width: 100% !important;
+                min-height: 26.5cm !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
+            }
+            body.printing-surat-tugas .st-page-break {
+                page-break-before: always !important;
+                break-before: page !important;
             }
 
             /* Mode Cetak Daftar Hadir Default */
@@ -1028,7 +1042,7 @@
                         <div class="flex flex-wrap gap-2 w-full sm:w-auto justify-end">
                             <button type="button" onclick="openCollectiveSuratTugasModal()"
                                 class="flex-1 sm:flex-none min-h-[42px] px-4 py-2 rounded-xl bg-dwp-peach hover:bg-dwp-peachDark text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
-                                <i class="fa-solid fa-file-signature"></i> Surat Tugas Kolektif
+                                <i class="fa-solid fa-file-signature"></i> Surat Tugas & Lampiran
                             </button>
                             <button type="button" onclick="exportToExcel()"
                                 class="flex-1 sm:flex-none min-h-[42px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
@@ -1539,7 +1553,7 @@
     </div>
 
     <!-- =====================================================================
-         MODAL DOKUMEN RESMI SURAT TUGAS KOLEKTIF (EKSKLUSIF SUPER ADMIN)
+         MODAL DOKUMEN RESMI SURAT TUGAS & LAMPIRAN TERPISAH (EKSKLUSIF SUPER ADMIN)
     ====================================================================== -->
     <div id="surat-tugas-modal" onclick="closeSuratTugasModal()" class="hidden fixed inset-0 z-[55] bg-black/70 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
         <div id="surat-tugas-modal-card" onclick="event.stopPropagation()" class="bg-white rounded-3xl shadow-2xl border border-gray-200 w-full max-w-3xl overflow-hidden flex flex-col max-h-[92vh] my-auto">
@@ -1549,8 +1563,8 @@
                     <div class="flex items-center gap-2">
                         <i class="fa-solid fa-file-shield text-amber-300 text-lg"></i>
                         <div>
-                            <h3 class="font-heading font-bold text-sm sm:text-base">Surat Tugas Kolektif Kedinasan</h3>
-                            <p class="text-[11px] text-teal-100">1 Surat Kolektif per Pertemuan • Font Aptos Body • QR TTD Ketua sesuai Kegiatan</p>
+                            <h3 class="font-heading font-bold text-sm sm:text-base">Surat Tugas & Lampiran Terpisah (Resmi A4)</h3>
+                            <p class="text-[11px] text-teal-100">Halaman 1: Naskah Surat Tugas • Halaman 2: Lampiran Daftar Peserta • Font Aptos Body</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2">
@@ -1581,184 +1595,171 @@
                 </div>
             </div>
 
-            <!-- Lembar Dokumen Resmi A4 (Font Aptos Body) -->
-            <div id="surat-tugas-sheet-wrap" class="overflow-y-auto flex-1 bg-gray-100/80 p-3 sm:p-6">
-                <div id="surat-tugas-sheet" class="font-aptos-doc bg-white mx-auto max-w-[21cm] p-5 sm:p-10 shadow-md border border-gray-200 text-black leading-relaxed" style="font-size: 11pt;">
-                    <!-- Kop Surat Resmi -->
-                    <div style="border-bottom: 3px double #000000; padding-bottom: 10px; margin-bottom: 18px;">
-                        <table style="width: 100%; border: none; border-collapse: collapse;">
+            <!-- Lembar Dokumen Resmi A4 Terpisah (Font Aptos Body) -->
+            <div id="surat-tugas-sheet-wrap" class="overflow-y-auto flex-1 bg-gray-200/80 p-3 sm:p-6 space-y-6">
+
+                <!-- =========================================================
+                     HALAMAN 1: NASKAH SURAT TUGAS RESMI
+                ========================================================== -->
+                <div class="st-a4-page font-aptos-doc bg-white mx-auto max-w-[21cm] p-5 sm:p-10 shadow-md border border-gray-200 text-black leading-relaxed flex flex-col justify-between" style="font-size: 11pt; min-height: 27.5cm;">
+                    <div>
+                        <!-- Kop Surat Resmi -->
+                        <div style="border-bottom: 3px double #000000; padding-bottom: 10px; margin-bottom: 20px;">
+                            <table style="width: 100%; border: none; border-collapse: collapse;">
+                                <tr>
+                                    <td style="width: 76px; text-align: center; vertical-align: middle; border: none; padding-right: 10px;">
+                                        <svg viewBox="0 0 200 200" width="70" height="70" xmlns="http://www.w3.org/2000/svg">
+                                            <defs>
+                                                <clipPath id="dwp-inner-circle-st">
+                                                    <circle cx="100" cy="100" r="74"/>
+                                                </clipPath>
+                                            </defs>
+                                            <circle cx="100" cy="100" r="96" fill="#234d20"/>
+                                            <g clip-path="url(#dwp-inner-circle-st)">
+                                                <rect x="20" y="20" width="160" height="80" fill="#991b1b"/>
+                                                <rect x="20" y="100" width="160" height="80" fill="#ffffff"/>
+                                            </g>
+                                            <circle cx="100" cy="100" r="75" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="10 4.5" stroke-linecap="round"/>
+                                            <g stroke="#f59e0b" stroke-width="2" fill="#fbbf24">
+                                                <path d="M 30 106 Q 36 144 74 166" fill="none" stroke-width="2.5"/>
+                                                <ellipse cx="27" cy="113" rx="5.5" ry="2.5" transform="rotate(-35 27 113)"/>
+                                                <ellipse cx="30" cy="124" rx="5.5" ry="2.5" transform="rotate(-30 30 124)"/>
+                                                <ellipse cx="35" cy="135" rx="5.5" ry="2.5" transform="rotate(-25 35 135)"/>
+                                                <ellipse cx="42" cy="145" rx="5.5" ry="2.5" transform="rotate(-18 42 145)"/>
+                                            </g>
+                                            <g stroke="#d97706" stroke-width="1.8" fill="#ffffff">
+                                                <path d="M 170 106 Q 164 144 126 166" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+                                                <circle cx="166" cy="114" r="5.5"/><circle cx="161" cy="126" r="5.5"/>
+                                                <circle cx="154" cy="138" r="5.5"/><circle cx="145" cy="149" r="5.5"/>
+                                            </g>
+                                            <g transform="translate(100,164)">
+                                                <path d="M -22 -12 Q -11 -16 0 -11 L 0 8 Q -11 3 -22 7 Z" fill="#ffffff" stroke="#d97706" stroke-width="2.2"/>
+                                                <path d="M 22 -12 Q 11 -16 0 -11 L 0 8 Q 11 3 22 7 Z" fill="#ffffff" stroke="#d97706" stroke-width="2.2"/>
+                                            </g>
+                                            <g transform="translate(100,96)">
+                                                <path d="M0,-44 C12,-34 15,-14 0,-4 C-15,-14 -12,-34 0,-44 Z" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+                                                <path d="M0,-44 C12,-34 15,-14 0,-4 C-15,-14 -12,-34 0,-44 Z" fill="#ffffff" stroke="#d97706" stroke-width="2.5" transform="rotate(72)"/>
+                                                <path d="M0,-44 C12,-34 15,-14 0,-4 C-15,-14 -12,-34 0,-44 Z" fill="#ffffff" stroke="#d97706" stroke-width="2.5" transform="rotate(144)"/>
+                                                <path d="M0,-44 C12,-34 15,-14 0,-4 C-15,-14 -12,-34 0,-44 Z" fill="#ffffff" stroke="#d97706" stroke-width="2.5" transform="rotate(216)"/>
+                                                <path d="M0,-44 C12,-34 15,-14 0,-4 C-15,-14 -12,-34 0,-44 Z" fill="#ffffff" stroke="#d97706" stroke-width="2.5" transform="rotate(288)"/>
+                                                <circle cx="0" cy="0" r="10" fill="#f59e0b" stroke="#d97706" stroke-width="1.5"/>
+                                                <circle cx="0" cy="0" r="4.5" fill="#ffffff"/>
+                                            </g>
+                                        </svg>
+                                    </td>
+                                    <td style="text-align: center; vertical-align: middle; border: none;">
+                                        <div style="font-size: 13pt; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase;">DHARMA WANITA PERSATUAN</div>
+                                        <div style="font-size: 15pt; font-weight: bold; letter-spacing: 0.8px; text-transform: uppercase; margin-top: 2px;">KECAMATAN KLAMPIS</div>
+                                        <div style="font-size: 9.5pt; margin-top: 3px;">Sekretariat: Jl. Raya Klampis No. 01, Kecamatan Klampis, Kabupaten Bangkalan</div>
+                                    </td>
+                                    <td style="width: 76px; border: none;"></td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Judul Surat Tugas -->
+                        <div style="text-align: center; margin-bottom: 22px;">
+                            <div style="font-size: 13pt; font-weight: bold; text-decoration: underline; letter-spacing: 0.8px;">SURAT TUGAS</div>
+                            <div id="st-nomor-surat" style="font-size: 11pt; margin-top: 2px;">Nomor: 001/Tgs/DWP-KLP/XII/2026</div>
+                        </div>
+
+                        <!-- Pembuka Pemberi Tugas -->
+                        <div style="font-size: 11pt; margin-bottom: 8px;">
+                            Yang bertanda tangan di bawah ini:
+                        </div>
+
+                        <!-- Tabel Identitas Pemberi Tugas (Ketua DWP Kec. Klampis) -->
+                        <table style="width: 100%; border: none; font-size: 11pt; margin-bottom: 18px; margin-left: 22px;">
                             <tr>
-                                <td style="width: 76px; text-align: center; vertical-align: middle; border: none; padding-right: 10px;">
-                                    <svg viewBox="0 0 200 200" width="70" height="70" xmlns="http://www.w3.org/2000/svg">
-                                        <defs>
-                                            <clipPath id="dwp-inner-circle-st">
-                                                <circle cx="100" cy="100" r="74"/>
-                                            </clipPath>
-                                        </defs>
-                                        <circle cx="100" cy="100" r="96" fill="#234d20"/>
-                                        <g clip-path="url(#dwp-inner-circle-st)">
-                                            <rect x="20" y="20" width="160" height="80" fill="#991b1b"/>
-                                            <rect x="20" y="100" width="160" height="80" fill="#ffffff"/>
-                                        </g>
-                                        <circle cx="100" cy="100" r="75" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="10 4.5" stroke-linecap="round"/>
-                                        <g stroke="#f59e0b" stroke-width="2" fill="#fbbf24">
-                                            <path d="M 30 106 Q 36 144 74 166" fill="none" stroke-width="2.5"/>
-                                            <ellipse cx="27" cy="113" rx="5.5" ry="2.5" transform="rotate(-35 27 113)"/>
-                                            <ellipse cx="30" cy="124" rx="5.5" ry="2.5" transform="rotate(-30 30 124)"/>
-                                            <ellipse cx="35" cy="135" rx="5.5" ry="2.5" transform="rotate(-25 35 135)"/>
-                                            <ellipse cx="42" cy="145" rx="5.5" ry="2.5" transform="rotate(-18 42 145)"/>
-                                        </g>
-                                        <g stroke="#d97706" stroke-width="1.8" fill="#ffffff">
-                                            <path d="M 170 106 Q 164 144 126 166" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
-                                            <circle cx="166" cy="114" r="5.5"/><circle cx="161" cy="126" r="5.5"/>
-                                            <circle cx="154" cy="138" r="5.5"/><circle cx="145" cy="149" r="5.5"/>
-                                        </g>
-                                        <g transform="translate(100,164)">
-                                            <path d="M -22 -12 Q -11 -16 0 -11 L 0 8 Q -11 3 -22 7 Z" fill="#ffffff" stroke="#d97706" stroke-width="2.2"/>
-                                            <path d="M 22 -12 Q 11 -16 0 -11 L 0 8 Q 11 3 22 7 Z" fill="#ffffff" stroke="#d97706" stroke-width="2.2"/>
-                                        </g>
-                                        <g transform="translate(100,96)">
-                                            <path d="M0,-44 C12,-34 15,-14 0,-4 C-15,-14 -12,-34 0,-44 Z" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
-                                            <path d="M0,-44 C12,-34 15,-14 0,-4 C-15,-14 -12,-34 0,-44 Z" fill="#ffffff" stroke="#d97706" stroke-width="2.5" transform="rotate(72)"/>
-                                            <path d="M0,-44 C12,-34 15,-14 0,-4 C-15,-14 -12,-34 0,-44 Z" fill="#ffffff" stroke="#d97706" stroke-width="2.5" transform="rotate(144)"/>
-                                            <path d="M0,-44 C12,-34 15,-14 0,-4 C-15,-14 -12,-34 0,-44 Z" fill="#ffffff" stroke="#d97706" stroke-width="2.5" transform="rotate(216)"/>
-                                            <path d="M0,-44 C12,-34 15,-14 0,-4 C-15,-14 -12,-34 0,-44 Z" fill="#ffffff" stroke="#d97706" stroke-width="2.5" transform="rotate(288)"/>
-                                            <circle cx="0" cy="0" r="10" fill="#f59e0b" stroke="#d97706" stroke-width="1.5"/>
-                                            <circle cx="0" cy="0" r="4.5" fill="#ffffff"/>
-                                        </g>
-                                    </svg>
+                                <td style="width: 115px; padding: 3px 0; border: none; vertical-align: top;">Nama</td>
+                                <td style="width: 14px; padding: 3px 0; border: none; vertical-align: top;">:</td>
+                                <td id="st-pemberi-nama" style="padding: 3px 0; border: none; font-weight: bold;">Ny. Hj. Siti Fatimah, S.Sos</td>
+                            </tr>
+                            <tr id="st-pemberi-nip-row">
+                                <td style="padding: 3px 0; border: none; vertical-align: top;">NIP</td>
+                                <td style="padding: 3px 0; border: none; vertical-align: top;">:</td>
+                                <td id="st-pemberi-nip" style="padding: 3px 0; border: none;">197504122005012008</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 3px 0; border: none; vertical-align: top;">Jabatan</td>
+                                <td style="padding: 3px 0; border: none; vertical-align: top;">:</td>
+                                <td style="padding: 3px 0; border: none;">Ketua Dharma Wanita Persatuan Kecamatan Klampis</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 3px 0; border: none; vertical-align: top;">Alamat</td>
+                                <td style="padding: 3px 0; border: none; vertical-align: top;">:</td>
+                                <td id="st-pemberi-alamat" style="padding: 3px 0; border: none;">Jl. Raya Klampis No. 01 Klampis 69153 Bangkalan</td>
+                            </tr>
+                        </table>
+
+                        <!-- Kalimat Penugasan Kolektif Merujuk Lampiran Terpisah -->
+                        <div id="st-kalimat-tugas" style="font-size: 11pt; text-align: justify; margin-bottom: 16px; line-height: 1.55;">
+                            Dengan ini memberikan tugas kepada Pengurus dan Anggota Dharma Wanita Persatuan Kecamatan Klampis sebagaimana tercantum dalam <strong>Lampiran Surat Tugas ini</strong> untuk mengikuti <strong>&ldquo;Pertemuan Rutin DWP Kecamatan Klampis&rdquo;</strong> yang dilaksanakan pada:
+                        </div>
+
+                        <!-- Tabel Rincian Pelaksanaan -->
+                        <table style="width: 100%; border: none; font-size: 11pt; margin-bottom: 18px; margin-left: 22px;">
+                            <tr>
+                                <td style="width: 115px; padding: 3px 0; border: none; vertical-align: top;">Hari, Tanggal</td>
+                                <td style="width: 14px; padding: 3px 0; border: none; vertical-align: top;">:</td>
+                                <td id="st-kegiatan-tanggal" style="padding: 3px 0; border: none;">-</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 3px 0; border: none; vertical-align: top;">Jam</td>
+                                <td style="padding: 3px 0; border: none; vertical-align: top;">:</td>
+                                <td id="st-kegiatan-waktu" style="padding: 3px 0; border: none;">-</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 3px 0; border: none; vertical-align: top;">Tempat</td>
+                                <td style="padding: 3px 0; border: none; vertical-align: top;">:</td>
+                                <td id="st-kegiatan-tempat" style="padding: 3px 0; border: none;">-</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 3px 0; border: none; vertical-align: top;">Pakaian</td>
+                                <td style="padding: 3px 0; border: none; vertical-align: top;">:</td>
+                                <td id="st-kegiatan-pakaian" style="padding: 3px 0; border: none;">Seragam Kerja DWP / Yang Berlaku di Hari Tersebut</td>
+                            </tr>
+                        </table>
+
+                        <!-- Penutup -->
+                        <div style="font-size: 11pt; text-align: justify; margin-bottom: 28px; line-height: 1.55;">
+                            Demikian Surat Tugas ini dibuat untuk dapat dilaksanakan dengan penuh tanggung jawab dan sebaik-baiknya.<br>
+                            Atas perhatian dan kehadirannya disampaikan terima kasih.
+                        </div>
+
+                        <!-- Kolom Pengesahan Ketua di Kanan Bawah dengan QR Barcode Sesuai Nama Kegiatan -->
+                        <table style="width: 100%; border: none; font-size: 11pt; margin-bottom: 14px;">
+                            <tr>
+                                <td style="width: 48%; border: none; vertical-align: bottom; padding-right: 10px;">
+                                    <div style="font-size: 8.5pt; color: #374151; border-left: 2.5px solid #134e45; padding-left: 8px;">
+                                        <div style="font-weight: bold; color: #111827;">Verifikasi Barcode Elektronik:</div>
+                                        <div id="st-qr-caption-event">Kegiatan DWP Kec. Klampis</div>
+                                    </div>
                                 </td>
-                                <td style="text-align: center; vertical-align: middle; border: none;">
-                                    <div style="font-size: 13pt; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase;">DHARMA WANITA PERSATUAN</div>
-                                    <div style="font-size: 15pt; font-weight: bold; letter-spacing: 0.8px; text-transform: uppercase; margin-top: 2px;">KECAMATAN KLAMPIS</div>
-                                    <div style="font-size: 9.5pt; margin-top: 3px;">Sekretariat: Jl. Raya Klampis No. 01, Kecamatan Klampis, Kabupaten Bangkalan</div>
+                                <td style="width: 52%; border: none; text-align: left; padding-left: 24px; vertical-align: top;">
+                                    <div id="st-titimangsa">Klampis, -</div>
+                                    <div style="margin-top: 6px; font-weight: bold;">Ketua DWP Kec. Klampis</div>
+                                    <div style="margin: 8px 0 8px 18px;">
+                                        <div id="st-ketua-qrcode" style="padding: 5px; background: #ffffff; border: 1.5px solid #134e45; border-radius: 6px; display: inline-block;"></div>
+                                    </div>
+                                    <div id="st-ketua-nama" style="font-weight: bold; text-decoration: underline; text-transform: uppercase;">NY. HJ. SITI FATIMAH, S.SOS</div>
+                                    <div id="st-ketua-nip-bawah" style="font-size: 10.5pt;">NIP. 197504122005012008</div>
                                 </td>
-                                <td style="width: 76px; border: none;"></td>
                             </tr>
                         </table>
                     </div>
 
-                    <!-- Judul Surat Tugas -->
-                    <div style="text-align: center; margin-bottom: 18px;">
-                        <div style="font-size: 13pt; font-weight: bold; text-decoration: underline; letter-spacing: 0.8px;">SURAT TUGAS</div>
-                        <div id="st-nomor-surat" style="font-size: 11pt; margin-top: 2px;">Nomor: 001/Tgs/DWP-KLP/XII/2026</div>
-                    </div>
-
-                    <!-- Pembuka Pemberi Tugas -->
-                    <div style="font-size: 11pt; margin-bottom: 6px;">
-                        Yang bertanda Tangan dibawah ini:
-                    </div>
-
-                    <!-- Tabel Identitas Pemberi Tugas (Ketua DWP Kec. Klampis) -->
-                    <table style="width: 100%; border: none; font-size: 11pt; margin-bottom: 14px; margin-left: 22px;">
-                        <tr>
-                            <td style="width: 115px; padding: 2px 0; border: none; vertical-align: top;">Nama</td>
-                            <td style="width: 14px; padding: 2px 0; border: none; vertical-align: top;">:</td>
-                            <td id="st-pemberi-nama" style="padding: 2px 0; border: none; font-weight: bold;">Ny. Hj. Siti Fatimah, S.Sos</td>
-                        </tr>
-                        <tr id="st-pemberi-nip-row">
-                            <td style="padding: 2px 0; border: none; vertical-align: top;">NIP</td>
-                            <td style="padding: 2px 0; border: none; vertical-align: top;">:</td>
-                            <td id="st-pemberi-nip" style="padding: 2px 0; border: none;">197504122005012008</td>
-                        </tr>
-                        <tr>
-                            <td style="padding: 2px 0; border: none; vertical-align: top;">Jabatan</td>
-                            <td style="padding: 2px 0; border: none; vertical-align: top;">:</td>
-                            <td style="padding: 2px 0; border: none;">Ketua Dharma Wanita Persatuan Kecamatan Klampis</td>
-                        </tr>
-                        <tr>
-                            <td style="padding: 2px 0; border: none; vertical-align: top;">Alamat</td>
-                            <td style="padding: 2px 0; border: none; vertical-align: top;">:</td>
-                            <td id="st-pemberi-alamat" style="padding: 2px 0; border: none;">Jl. Raya Klampis No. 01 Klampis 69153 Bangkalan</td>
-                        </tr>
-                    </table>
-
-                    <!-- Kalimat Penugasan Kolektif -->
-                    <div id="st-kalimat-tugas" style="font-size: 11pt; text-align: justify; margin-bottom: 12px; line-height: 1.45;">
-                        Dengan ini memberikan tugas kepada Pengurus dan Anggota Dharma Wanita Persatuan Kecamatan Klampis (Daftar Terlampir) untuk mengikuti <strong>&ldquo;Pertemuan Rutin DWP Kecamatan Klampis&rdquo;</strong> yang dilaksanakan :
-                    </div>
-
-                    <!-- Tabel Rincian Pelaksanaan -->
-                    <table style="width: 100%; border: none; font-size: 11pt; margin-bottom: 14px;">
-                        <tr>
-                            <td style="width: 115px; padding: 2.5px 0; border: none; vertical-align: top;">Hari, Tanggal</td>
-                            <td style="width: 14px; padding: 2.5px 0; border: none; vertical-align: top;">:</td>
-                            <td id="st-kegiatan-tanggal" style="padding: 2.5px 0; border: none;">-</td>
-                        </tr>
-                        <tr>
-                            <td style="padding: 2.5px 0; border: none; vertical-align: top;">Jam</td>
-                            <td style="padding: 2.5px 0; border: none; vertical-align: top;">:</td>
-                            <td id="st-kegiatan-waktu" style="padding: 2.5px 0; border: none;">-</td>
-                        </tr>
-                        <tr>
-                            <td style="padding: 2.5px 0; border: none; vertical-align: top;">Tempat</td>
-                            <td style="padding: 2.5px 0; border: none; vertical-align: top;">:</td>
-                            <td id="st-kegiatan-tempat" style="padding: 2.5px 0; border: none;">-</td>
-                        </tr>
-                        <tr>
-                            <td style="padding: 2.5px 0; border: none; vertical-align: top;">Pakaian</td>
-                            <td style="padding: 2.5px 0; border: none; vertical-align: top;">:</td>
-                            <td id="st-kegiatan-pakaian" style="padding: 2.5px 0; border: none;">Seragam Kerja DWP / Yang Berlaku di Hari Tersebut</td>
-                        </tr>
-                    </table>
-
-                    <!-- Penutup -->
-                    <div style="font-size: 11pt; text-align: justify; margin-bottom: 22px; line-height: 1.45;">
-                        Demikian Surat Tugas ini dibuat untuk dapat dilaksanakan dengan sebaik-baiknya.<br>
-                        Atas perhatiannya disampaikan terima kasih.
-                    </div>
-
-                    <!-- Kolom Pengesahan Ketua di Kanan Bawah dengan QR Barcode Sesuai Nama Kegiatan -->
-                    <table style="width: 100%; border: none; font-size: 11pt; margin-bottom: 18px;">
-                        <tr>
-                            <td style="width: 48%; border: none; vertical-align: bottom; padding-right: 10px;">
-                                <div style="font-size: 8.5pt; color: #374151; border-left: 2.5px solid #134e45; padding-left: 8px;">
-                                    <div style="font-weight: bold; color: #111827;">Verifikasi Barcode Elektronik:</div>
-                                    <div id="st-qr-caption-event">Kegiatan DWP Kec. Klampis</div>
-                                </div>
-                            </td>
-                            <td style="width: 52%; border: none; text-align: left; padding-left: 24px; vertical-align: top;">
-                                <div id="st-titimangsa">Klampis, -</div>
-                                <div style="margin-top: 6px; font-weight: bold;">Ketua DWP Kec. Klampis</div>
-                                <div style="margin: 8px 0 8px 18px;">
-                                    <div id="st-ketua-qrcode" style="padding: 5px; background: #ffffff; border: 1.5px solid #134e45; border-radius: 6px; display: inline-block;"></div>
-                                </div>
-                                <div id="st-ketua-nama" style="font-weight: bold; text-decoration: underline; text-transform: uppercase;">NY. HJ. SITI FATIMAH, S.SOS</div>
-                                <div id="st-ketua-nip-bawah" style="font-size: 10.5pt;">NIP. 197504122005012008</div>
-                            </td>
-                        </tr>
-                    </table>
-
-                    <!-- Lampiran Daftar Kolektif Penerima Tugas -->
-                    <div style="border-top: 1.5px dashed #9ca3af; padding-top: 12px; margin-top: 8px;">
-                        <div style="font-size: 10pt; font-weight: bold; margin-bottom: 6px;">
-                            LAMPIRAN DAFTAR PENERIMA SURAT TUGAS (<span id="st-lampiran-count">0</span> PESERTA):
-                        </div>
-                        <table style="width: 100%; border-collapse: collapse; font-size: 9.5pt;">
-                            <thead>
-                                <tr style="background-color: #f3f4f6;">
-                                    <th style="border: 1px solid #000000; padding: 4px 6px; width: 34px; text-align: center;">No</th>
-                                    <th style="border: 1px solid #000000; padding: 4px 8px; text-align: left;">Nama Lengkap</th>
-                                    <th style="border: 1px solid #000000; padding: 4px 8px; text-align: left;">NIP / NIK</th>
-                                    <th style="border: 1px solid #000000; padding: 4px 8px; text-align: left;">Jabatan</th>
-                                    <th style="border: 1px solid #000000; padding: 4px 8px; text-align: left;">Unit Kerja / Lembaga</th>
-                                </tr>
-                            </thead>
-                            <tbody id="st-lampiran-tbody"></tbody>
-                        </table>
-                    </div>
-
-                    <!-- Footer Resmi BSrE BSSN di Bagian Bawah Surat Tugas -->
-                    <div style="margin-top: 22px; padding-top: 6px;">
+                    <!-- Footer Resmi BSrE BSSN Halaman 1 -->
+                    <div style="margin-top: 16px; padding-top: 6px;">
                         <div style="display: flex; align-items: center; gap: 10px; padding-bottom: 6px;">
-                            <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;">
+                            <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;">
                                 <circle cx="32" cy="32" r="29" stroke="#25A9E0" stroke-width="3"/>
                                 <path d="M32 6C17.64 6 6 17.64 6 32C6 36.15 6.98 40.07 8.71 43.55C10.5 40.8 13.6 39 17.1 39C22.62 39 27.1 43.48 27.1 49C27.1 52.25 25.55 55.14 23.14 56.97C25.92 57.64 28.91 58 32 58C46.36 58 58 46.36 58 32C58 26.35 56.2 21.12 53.14 16.86L38.5 31.5L42.8 35.8L38.6 40L34.3 35.7L31.2 38.8L35.5 43.1L31.3 47.3L22.5 38.5L47.14 13.86C42.88 8.95 37.76 6 32 6Z" fill="#25A9E0"/>
                             </svg>
-                            <div style="border-left: 2px solid #25A9E0; padding-left: 8px; color: #25A9E0; font-weight: 800; font-size: 9.2pt; line-height: 1.15; flex-shrink: 0;">
+                            <div style="border-left: 2px solid #25A9E0; padding-left: 8px; color: #25A9E0; font-weight: 800; font-size: 9pt; line-height: 1.15; flex-shrink: 0;">
                                 Balai Besar<br>Sertifikasi<br>Elektronik
                             </div>
-                            <div style="font-size: 9pt; color: #231F20; line-height: 1.35; padding-left: 4px;">
+                            <div style="font-size: 8.8pt; color: #231F20; line-height: 1.35; padding-left: 4px;">
                                 Dokumen telah ditandatangani secara elektronik menggunakan Sertifikat Elektronik<br>
                                 yang diterbitkan oleh Balai Besar Sertifikasi Elektronik (BSrE) BSSN
                             </div>
@@ -1770,6 +1771,114 @@
                         </svg>
                     </div>
                 </div>
+
+                <!-- PEMBATAS VISUAL ANTAR HALAMAN (HANYA TAMPIL DI LAYAR) -->
+                <div class="no-print flex items-center justify-center gap-3 text-xs font-bold text-gray-500">
+                    <span class="h-px flex-1 bg-gray-300"></span>
+                    <span class="px-3 py-1 rounded-full bg-white border border-gray-300 shadow-2xs">
+                        <i class="fa-solid fa-file-lines text-dwp-teal mr-1"></i> Halaman 2 — Lampiran Surat Tugas (Terpisah Otomatis Saat Cetak)
+                    </span>
+                    <span class="h-px flex-1 bg-gray-300"></span>
+                </div>
+
+                <!-- =========================================================
+                     HALAMAN 2: LAMPIRAN SURAT TUGAS (TERPISAH FORMAL)
+                ========================================================== -->
+                <div class="st-a4-page st-page-break font-aptos-doc bg-white mx-auto max-w-[21cm] p-5 sm:p-10 shadow-md border border-gray-200 text-black leading-relaxed flex flex-col justify-between" style="font-size: 10.5pt; min-height: 27.5cm;">
+                    <div>
+                        <!-- Header Formal Sudut Kanan Atas Lampiran Tata Naskah Dinas -->
+                        <table style="width: 100%; border: none; font-size: 10pt; margin-bottom: 16px;">
+                            <tr>
+                                <td style="width: 44%; border: none;"></td>
+                                <td style="width: 56%; border: none; vertical-align: top;">
+                                    <table style="width: 100%; border: none; border-collapse: collapse;">
+                                        <tr>
+                                            <td style="width: 82px; padding: 1.5px 0; border: none; font-weight: bold; vertical-align: top;">LAMPIRAN</td>
+                                            <td style="width: 12px; padding: 1.5px 0; border: none; vertical-align: top;">:</td>
+                                            <td style="padding: 1.5px 0; border: none; font-weight: bold;">SURAT TUGAS KETUA DWP KEC. KLAMPIS</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 1.5px 0; border: none; vertical-align: top;">NOMOR</td>
+                                            <td style="padding: 1.5px 0; border: none; vertical-align: top;">:</td>
+                                            <td id="st-lampiran-nomor" style="padding: 1.5px 0; border: none;">001/Tgs/DWP-KLP/XII/2026</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 1.5px 0; border: none; vertical-align: top;">TANGGAL</td>
+                                            <td style="padding: 1.5px 0; border: none; vertical-align: top;">:</td>
+                                            <td id="st-lampiran-tanggal" style="padding: 1.5px 0; border: none;">-</td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Judul Lampiran -->
+                        <div style="text-align: center; margin-bottom: 14px;">
+                            <div style="font-size: 11.5pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.4px;">
+                                DAFTAR NAMA PENGURUS DAN ANGGOTA YANG DITUGASKAN
+                            </div>
+                            <div id="st-lampiran-kegiatan-judul" style="font-size: 10.5pt; font-weight: bold; margin-top: 2px;">
+                                Kegiatan: -
+                            </div>
+                            <div style="font-size: 9.5pt; margin-top: 2px;">
+                                Jumlah Peserta Ditugaskan: <strong id="st-lampiran-count">0</strong> Orang
+                            </div>
+                        </div>
+
+                        <!-- Tabel Lampiran Kolektif Penerima Tugas -->
+                        <table style="width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-bottom: 20px;">
+                            <thead>
+                                <tr style="background-color: #f3f4f6;">
+                                    <th style="border: 1px solid #000000; padding: 5px 6px; width: 34px; text-align: center;">No</th>
+                                    <th style="border: 1px solid #000000; padding: 5px 8px; text-align: left;">Nama Lengkap</th>
+                                    <th style="border: 1px solid #000000; padding: 5px 8px; text-align: left;">NIP / NIK</th>
+                                    <th style="border: 1px solid #000000; padding: 5px 8px; text-align: left;">Jabatan</th>
+                                    <th style="border: 1px solid #000000; padding: 5px 8px; text-align: left;">Unit Kerja / Lembaga</th>
+                                </tr>
+                            </thead>
+                            <tbody id="st-lampiran-tbody"></tbody>
+                        </table>
+
+                        <!-- Pengesahan Ketua di Bagian Bawah Lampiran -->
+                        <table style="width: 100%; border: none; font-size: 10.5pt; margin-top: 16px;">
+                            <tr>
+                                <td style="width: 48%; border: none;"></td>
+                                <td style="width: 52%; border: none; text-align: left; padding-left: 24px; vertical-align: top;">
+                                    <div id="st-lampiran-titimangsa">Klampis, -</div>
+                                    <div style="margin-top: 4px; font-weight: bold;">Ketua DWP Kec. Klampis</div>
+                                    <div style="margin: 8px 0 8px 18px;">
+                                        <div id="st-lampiran-qrcode" style="padding: 4px; background: #ffffff; border: 1.5px solid #134e45; border-radius: 6px; display: inline-block;"></div>
+                                    </div>
+                                    <div id="st-lampiran-ketua-nama" style="font-weight: bold; text-decoration: underline; text-transform: uppercase;">NY. HJ. SITI FATIMAH, S.SOS</div>
+                                    <div id="st-lampiran-ketua-nip" style="font-size: 10pt;">NIP. 197504122005012008</div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <!-- Footer Resmi BSrE BSSN Halaman 2 (Lampiran) -->
+                    <div style="margin-top: 16px; padding-top: 6px;">
+                        <div style="display: flex; align-items: center; gap: 10px; padding-bottom: 6px;">
+                            <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;">
+                                <circle cx="32" cy="32" r="29" stroke="#25A9E0" stroke-width="3"/>
+                                <path d="M32 6C17.64 6 6 17.64 6 32C6 36.15 6.98 40.07 8.71 43.55C10.5 40.8 13.6 39 17.1 39C22.62 39 27.1 43.48 27.1 49C27.1 52.25 25.55 55.14 23.14 56.97C25.92 57.64 28.91 58 32 58C46.36 58 58 46.36 58 32C58 26.35 56.2 21.12 53.14 16.86L38.5 31.5L42.8 35.8L38.6 40L34.3 35.7L31.2 38.8L35.5 43.1L31.3 47.3L22.5 38.5L47.14 13.86C42.88 8.95 37.76 6 32 6Z" fill="#25A9E0"/>
+                            </svg>
+                            <div style="border-left: 2px solid #25A9E0; padding-left: 8px; color: #25A9E0; font-weight: 800; font-size: 9pt; line-height: 1.15; flex-shrink: 0;">
+                                Balai Besar<br>Sertifikasi<br>Elektronik
+                            </div>
+                            <div style="font-size: 8.8pt; color: #231F20; line-height: 1.35; padding-left: 4px;">
+                                Dokumen telah ditandatangani secara elektronik menggunakan Sertifikat Elektronik<br>
+                                yang diterbitkan oleh Balai Besar Sertifikasi Elektronik (BSrE) BSSN
+                            </div>
+                        </div>
+                        <svg width="100%" height="14" viewBox="0 0 800 18" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="display: block;">
+                            <rect x="0" y="0" width="800" height="2.6" fill="#25A9E0"/>
+                            <path d="M665 3.5 C675 3.5, 678 10, 688 10 L702 10 C692 10, 689 3.5, 679 3.5 Z" fill="#25A9E0"/>
+                            <path d="M720 2.5 C742 2.5, 750 17, 772 17 L798 17 C776 17, 768 2.5, 746 2.5 Z" fill="#25A9E0"/>
+                        </svg>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>
@@ -1887,7 +1996,7 @@
     </footer>
 
     <!-- =====================================================================
-         LOGIKA APLIKASI, DATABASE 35 ANGGOTA, 33 KOORDINAT, FIREBASE, GAS & SURAT TUGAS KOLEKTIF
+         LOGIKA APLIKASI, DATABASE 35 ANGGOTA, 33 KOORDINAT, FIREBASE, GAS & SURAT TUGAS TERPISAH
     ====================================================================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -2016,7 +2125,7 @@
         let sigCanvas, sigCtx, isDrawingSig = false, hasSigned = false;
         let manualSigCanvas, manualSigCtx, isDrawingManualSig = false, hasManualSigned = false;
 
-        // State Popup, Kop & Surat Tugas Kolektif
+        // State Popup, Kop & Surat Tugas Terpisah
         let popupConfig = { enabled: true, mode: "auto", duration: 5, manualText: "", manualAuthor: "" };
         let kopConfig = {
             ketua: "Ny. Hj. Siti Fatimah, S.Sos",
@@ -2592,7 +2701,7 @@
                 resizeCanvas(manualSigCanvas, manualSigCtx);
                 bindPadEvents(manualSigCanvas, manualSigCtx, () => {
                     hasManualSigned = true;
-                    document.getElementById("manual-sig-placeholder").classList.remove("hidden");
+                    document.getElementById("manual-sig-placeholder").classList.add("hidden");
                 });
             }
             window.addEventListener("resize", () => {
@@ -2752,7 +2861,7 @@
         });
 
         // =====================================================================
-        // SURAT TUGAS KOLEKTIF KEDINASAN (EKSKLUSIF SUPER ADMIN, INPUT NO MANUAL)
+        // SURAT TUGAS & LAMPIRAN TERPISAH (EKSKLUSIF SUPER ADMIN, INPUT NO MANUAL)
         // =====================================================================
         function formatHariTanggalIndo(isoDate) {
             if (!isoDate) return "-";
@@ -2790,20 +2899,24 @@
             document.getElementById("st-pemberi-nama").textContent = kopConfig.ketua;
             const nipRow = document.getElementById("st-pemberi-nip-row");
             const nipBawah = document.getElementById("st-ketua-nip-bawah");
+            const nipLampiran = document.getElementById("st-lampiran-ketua-nip");
             if (kopConfig.ketuaNip && kopConfig.ketuaNip.trim()) {
                 nipRow.style.display = "";
                 document.getElementById("st-pemberi-nip").textContent = kopConfig.ketuaNip.trim();
                 nipBawah.textContent = `NIP. ${kopConfig.ketuaNip.trim()}`;
                 nipBawah.style.display = "";
+                nipLampiran.textContent = `NIP. ${kopConfig.ketuaNip.trim()}`;
+                nipLampiran.style.display = "";
             } else {
                 nipRow.style.display = "none";
                 nipBawah.style.display = "none";
+                nipLampiran.style.display = "none";
             }
             document.getElementById("st-pemberi-alamat").textContent = kopConfig.alamat || "Jl. Raya Klampis No. 01 Klampis 69153 Bangkalan";
 
-            // Kalimat Penugasan Kolektif
+            // Kalimat Penugasan Kolektif Merujuk Lampiran Terpisah
             document.getElementById("st-kalimat-tugas").innerHTML =
-                `Dengan ini memberikan tugas kepada Pengurus dan Anggota Dharma Wanita Persatuan Kecamatan Klampis (Daftar Terlampir) untuk mengikuti <strong>&ldquo;${escapeHtml(ev.nama)}&rdquo;</strong> yang dilaksanakan :`;
+                `Dengan ini memberikan tugas kepada Pengurus dan Anggota Dharma Wanita Persatuan Kecamatan Klampis sebagaimana tercantum dalam <strong>Lampiran Surat Tugas ini</strong> untuk mengikuti <strong>&ldquo;${escapeHtml(ev.nama)}&rdquo;</strong> yang dilaksanakan pada:`;
 
             document.getElementById("st-kegiatan-tanggal").textContent = formatHariTanggalIndo(ev.tanggal);
             document.getElementById("st-kegiatan-waktu").textContent = `${ev.jam} - Selesai`;
@@ -2811,9 +2924,11 @@
             document.getElementById("st-kegiatan-pakaian").textContent = ev.pakaian || "Seragam Kerja DWP / Yang Berlaku di Hari Tersebut";
 
             document.getElementById("st-ketua-nama").textContent = kopConfig.ketua.toUpperCase();
+            document.getElementById("st-lampiran-ketua-nama").textContent = kopConfig.ketua.toUpperCase();
             document.getElementById("st-qr-caption-event").textContent = `"${ev.nama}" (${hadirParticipants.length} Peserta)`;
+            document.getElementById("st-lampiran-kegiatan-judul").textContent = `Kegiatan: ${ev.nama}`;
 
-            // Tabel Lampiran Kolektif Seluruh Peserta Hadir
+            // Tabel Lampiran Kolektif Seluruh Peserta Hadir (Halaman 2 Terpisah)
             document.getElementById("st-lampiran-count").textContent = hadirParticipants.length;
             const lampiranTbody = document.getElementById("st-lampiran-tbody");
             lampiranTbody.innerHTML = "";
@@ -2837,8 +2952,14 @@
             const nomorInput = document.getElementById("st-manual-nomor-input").value.trim() || "-";
             const titimangsaInput = document.getElementById("st-manual-titimangsa-input").value.trim() || "-";
 
+            // Sinkronisasi Halaman 1 (Surat Tugas) & Halaman 2 (Lampiran)
             document.getElementById("st-nomor-surat").textContent = `Nomor: ${nomorInput}`;
             document.getElementById("st-titimangsa").textContent = titimangsaInput;
+
+            document.getElementById("st-lampiran-nomor").textContent = nomorInput;
+            const tanggalClean = titimangsaInput.replace(/^[^,]+,\s*/, "").trim() || titimangsaInput;
+            document.getElementById("st-lampiran-tanggal").textContent = tanggalClean;
+            document.getElementById("st-lampiran-titimangsa").textContent = titimangsaInput;
 
             kopConfig.nomorSuratManual = nomorInput;
             localStorage.setItem("dwp_kop_cfg", JSON.stringify(kopConfig));
@@ -2846,8 +2967,6 @@
             if (settingsInput) settingsInput.value = nomorInput;
 
             if (!currentSuratEvent) return;
-            const qrContainer = document.getElementById("st-ketua-qrcode");
-            qrContainer.innerHTML = "";
             const qrPayload = [
                 "SURAT TUGAS KOLEKTIF DWP KEC. KLAMPIS",
                 `Nomor: ${nomorInput}`,
@@ -2858,10 +2977,23 @@
             ].join("\n");
 
             if (typeof QRCode !== "undefined") {
-                new QRCode(qrContainer, {
+                const qrContainer1 = document.getElementById("st-ketua-qrcode");
+                qrContainer1.innerHTML = "";
+                new QRCode(qrContainer1, {
                     text: qrPayload,
-                    width: 88,
-                    height: 88,
+                    width: 86,
+                    height: 86,
+                    colorDark: "#000000",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+
+                const qrContainer2 = document.getElementById("st-lampiran-qrcode");
+                qrContainer2.innerHTML = "";
+                new QRCode(qrContainer2, {
+                    text: qrPayload,
+                    width: 78,
+                    height: 78,
                     colorDark: "#000000",
                     colorLight: "#ffffff",
                     correctLevel: QRCode.CorrectLevel.M
@@ -3250,7 +3382,6 @@
                 : `-- Tidak Ditemukan (Gunakan Ketik Manual) --`;
             sel.appendChild(defaultOpt);
 
-            // Opsi ketik manual otomatis muncul di atas jika user sedang mengetik pencarian
             const manualOpt = document.createElement("option");
             manualOpt.value = "MANUAL_TYPED";
             manualOpt.textContent = query
@@ -3265,12 +3396,10 @@
                 sel.appendChild(opt);
             });
 
-            // Jika hasil pencarian hanya 1 anggota, langsung otomatis pilih & isi form
             if (query && filtered.length === 1) {
                 sel.value = filtered[0].id;
                 fillManualHadirFromMaster();
             } else if (query && filtered.length === 0) {
-                // Jika tidak ada di database, otomatis isikan teks ketikan ke kolom nama manual
                 sel.value = "MANUAL_TYPED";
                 document.getElementById("manual-hadir-nama").value = query;
             }
@@ -3288,7 +3417,6 @@
             const [hhStr, mmStr] = baseJam.split(":");
             const baseMinutes = (parseInt(hhStr, 10) || 9) * 60 + (parseInt(mmStr, 10) || 0);
 
-            // Rentang acak: 15 menit sebelum jam undangan s.d. 25 menit setelah jam undangan dimulai
             const minOffset = -15;
             const maxOffset = 25;
             const randomOffset = Math.floor(Math.random() * (maxOffset - minOffset + 1)) + minOffset;
