@@ -43,9 +43,23 @@
             -webkit-tap-highlight-color: transparent;
         }
         body {
-            background-color: #FAF8F5;
-            background-image: radial-gradient(#e5ded5 0.75px, transparent 0.75px);
-            background-size: 20px 20px;
+            background-color: #F6F2EB;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(29, 111, 99, 0.11) 0px, transparent 52%),
+                radial-gradient(at 100% 10%, rgba(224, 122, 95, 0.13) 0px, transparent 52%),
+                radial-gradient(at 50% 100%, rgba(212, 163, 56, 0.12) 0px, transparent 55%),
+                radial-gradient(#d8cfc2 0.85px, transparent 0.85px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+            background-attachment: fixed;
+        }
+        .dwp-glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(253, 249, 244, 0.93) 100%);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 12px 32px -10px rgba(19, 78, 69, 0.09), 0 4px 12px -4px rgba(224, 122, 95, 0.06);
+        }
+        .dwp-batik-overlay {
+            background-image: radial-gradient(circle at 2px 2px, rgba(255, 255, 255, 0.12) 1.2px, transparent 0);
+            background-size: 14px 14px;
         }
         .font-aptos-doc {
             font-family: 'Aptos', 'Aptos Body', 'Calibri', 'Segoe UI', Arial, sans-serif !important;
@@ -381,8 +395,11 @@
     <!-- =====================================================================
          HEADER RESMI DHARMA WANITA PERSATUAN KECAMATAN KLAMPIS
     ====================================================================== -->
-    <header class="no-print bg-gradient-to-r from-dwp-tealDark via-dwp-teal to-dwp-peachDark text-white shadow-lg border-b-4 border-dwp-gold">
-        <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-2.5">
+    <header class="no-print relative overflow-hidden bg-gradient-to-r from-dwp-tealDark via-dwp-teal to-dwp-peachDark text-white shadow-xl border-b-4 border-dwp-gold">
+        <div class="dwp-batik-overlay absolute inset-0 pointer-events-none"></div>
+        <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-amber-300/15 blur-2xl pointer-events-none"></div>
+        <div class="absolute left-1/3 -bottom-16 w-56 h-56 rounded-full bg-teal-300/10 blur-2xl pointer-events-none"></div>
+        <div class="relative max-w-5xl mx-auto px-3 sm:px-6 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-2.5">
             <!-- Logo & Identitas -->
             <div class="flex items-center gap-2.5 sm:gap-4 min-w-0 flex-1">
                 <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-white/95 p-1 shadow-md flex items-center justify-center shrink-0 ring-2 ring-dwp-gold">
@@ -544,7 +561,7 @@
     <!-- =====================================================================
          KONTEN UTAMA APLIKASI
     ====================================================================== -->
-    <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-8">
+    <main class="relative flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-8">
 
         <!-- =================================================================
              1. HALAMAN PESERTA (HANYA KEGIATAN AKTIF, GPS 50M & SWAFOTO)
@@ -552,46 +569,47 @@
         <section id="peserta-view" class="space-y-4 sm:space-y-6">
 
             <!-- Kartu Kegiatan Aktif Utama -->
-            <div id="active-event-card" class="bg-white rounded-3xl shadow-md border border-teal-100 overflow-hidden">
-                <div class="bg-gradient-to-r from-dwp-teal to-dwp-tealDark px-4 sm:px-6 py-3 sm:py-3.5 text-white flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
+            <div id="active-event-card" class="dwp-glass-card rounded-3xl border border-teal-200/80 overflow-hidden">
+                <div class="relative bg-gradient-to-r from-dwp-tealDark via-dwp-teal to-[#238375] px-4 sm:px-6 py-3 sm:py-3.5 text-white flex flex-wrap items-center justify-between gap-2">
+                    <div class="dwp-batik-overlay absolute inset-0 pointer-events-none"></div>
+                    <div class="relative flex items-center gap-2">
                         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
                         <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-teal-100">Kegiatan Aktif Hari Ini</span>
                     </div>
-                    <span class="text-[11px] sm:text-xs bg-white/15 px-3 py-1 rounded-full font-medium">
+                    <span class="relative text-[11px] sm:text-xs bg-white/15 backdrop-blur-xs border border-white/20 px-3 py-1 rounded-full font-medium">
                         <i class="fa-solid fa-location-crosshairs mr-1 text-amber-300"></i> Radius Maks. <strong id="display-max-radius">50</strong> Meter
                     </span>
                 </div>
 
-                <div id="active-event-content" class="p-4 sm:p-6">
+                <div id="active-event-content" class="p-4 sm:p-6 bg-gradient-to-br from-white via-teal-50/25 to-amber-50/35">
                     <h2 id="active-event-title" class="font-heading font-extrabold text-lg sm:text-2xl text-gray-800 leading-snug">
                         Memuat Kegiatan...
                     </h2>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 mt-3.5 pt-3.5 border-t border-gray-100 text-xs sm:text-sm">
-                        <div class="flex items-center gap-2.5 text-gray-600 bg-gray-50/80 p-2.5 sm:p-0 sm:bg-transparent rounded-xl">
-                            <div class="w-8 h-8 rounded-lg bg-dwp-peachLight text-dwp-peach flex items-center justify-center shrink-0">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 mt-4 pt-3.5 border-t border-teal-100/80 text-xs sm:text-sm">
+                        <div class="flex items-center gap-2.5 text-gray-600 bg-gradient-to-r from-dwp-peachLight/70 to-white p-2.5 rounded-2xl border border-orange-100/80 shadow-2xs">
+                            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-dwp-peach to-dwp-peachDark text-white flex items-center justify-center shrink-0 shadow-xs">
                                 <i class="fa-regular fa-calendar-check"></i>
                             </div>
                             <div class="min-w-0">
-                                <div class="text-[10px] sm:text-[11px] text-gray-400 uppercase font-semibold">Tanggal & Waktu</div>
+                                <div class="text-[10px] sm:text-[11px] text-dwp-peachDark uppercase font-bold">Tanggal & Waktu</div>
                                 <div id="active-event-datetime" class="font-semibold text-gray-800 truncate">-</div>
                             </div>
                         </div>
-                        <div class="flex items-center gap-2.5 text-gray-600 bg-gray-50/80 p-2.5 sm:p-0 sm:bg-transparent rounded-xl">
-                            <div class="w-8 h-8 rounded-lg bg-dwp-tealLight text-dwp-teal flex items-center justify-center shrink-0">
+                        <div class="flex items-center gap-2.5 text-gray-600 bg-gradient-to-r from-dwp-tealLight/70 to-white p-2.5 rounded-2xl border border-teal-100/80 shadow-2xs">
+                            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-dwp-teal to-dwp-tealDark text-white flex items-center justify-center shrink-0 shadow-xs">
                                 <i class="fa-solid fa-location-dot"></i>
                             </div>
                             <div class="min-w-0">
-                                <div class="text-[10px] sm:text-[11px] text-gray-400 uppercase font-semibold">Tempat / Lokasi</div>
+                                <div class="text-[10px] sm:text-[11px] text-dwp-teal uppercase font-bold">Tempat / Lokasi</div>
                                 <div id="active-event-location" class="font-semibold text-gray-800 truncate">-</div>
                             </div>
                         </div>
-                        <div class="flex items-center gap-2.5 text-gray-600 bg-gray-50/80 p-2.5 sm:p-0 sm:bg-transparent rounded-xl">
-                            <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                        <div class="flex items-center gap-2.5 text-gray-600 bg-gradient-to-r from-amber-50/90 to-white p-2.5 rounded-2xl border border-amber-200/70 shadow-2xs">
+                            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-dwp-gold text-white flex items-center justify-center shrink-0 shadow-xs">
                                 <i class="fa-solid fa-user-tie"></i>
                             </div>
                             <div class="min-w-0">
-                                <div class="text-[10px] sm:text-[11px] text-gray-400 uppercase font-semibold">Pimpinan Rapat</div>
+                                <div class="text-[10px] sm:text-[11px] text-amber-700 uppercase font-bold">Pimpinan Rapat</div>
                                 <div id="active-event-leader" class="font-semibold text-gray-800 truncate">-</div>
                             </div>
                         </div>
@@ -600,27 +618,32 @@
             </div>
 
             <!-- Form Presensi Kehadiran -->
-            <div class="bg-white rounded-3xl shadow-md border border-gray-100 overflow-hidden">
-                <div class="bg-gradient-to-r from-dwp-peachLight to-white px-4 sm:px-6 py-3.5 sm:py-4 border-b border-gray-100 flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-dwp-peach text-white flex items-center justify-center shadow-sm shrink-0">
-                        <i class="fa-solid fa-camera-retro text-lg"></i>
+            <div class="dwp-glass-card rounded-3xl border border-orange-200/70 overflow-hidden">
+                <div class="bg-gradient-to-r from-dwp-peachLight via-amber-50/70 to-dwp-tealLight/50 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-orange-200/60 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-dwp-peach to-dwp-peachDark text-white flex items-center justify-center shadow-md shrink-0 ring-2 ring-white">
+                            <i class="fa-solid fa-camera-retro text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-base sm:text-lg text-gray-800">Form Presensi Kehadiran</h3>
+                            <p class="text-[11px] sm:text-xs text-gray-600">Verifikasi GPS lokasi rapat, swafoto langsung & tanda tangan</p>
+                        </div>
                     </div>
-                    <div>
-                        <h3 class="font-heading font-bold text-base sm:text-lg text-gray-800">Form Presensi Kehadiran</h3>
-                        <p class="text-[11px] sm:text-xs text-gray-500">Verifikasi GPS lokasi rapat, swafoto langsung & tanda tangan</p>
-                    </div>
+                    <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 border border-amber-200 text-[11px] font-bold text-dwp-tealDark shadow-2xs">
+                        <i class="fa-solid fa-shield-check text-dwp-gold"></i> Resmi DWP
+                    </span>
                 </div>
 
                 <form id="presensi-form" class="p-4 sm:p-6 space-y-5">
                     <!-- 1. Pilih Nama Lembaga / Instansi (Hanya yang ada di Database) -->
-                    <div>
-                        <label class="block text-xs sm:text-sm font-semibold text-gray-700 mb-1.5">
-                            Pilih Nama Lembaga / Instansi <span class="text-rose-500">*</span>
+                    <div class="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-teal-50/65 to-white border border-teal-100">
+                        <label class="block text-xs sm:text-sm font-bold text-dwp-tealDark mb-1.5">
+                            1. Pilih Nama Lembaga / Instansi <span class="text-rose-500">*</span>
                         </label>
                         <div class="relative">
-                            <i class="fa-solid fa-building-user absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"></i>
+                            <i class="fa-solid fa-building-user absolute left-3.5 top-1/2 -translate-y-1/2 text-dwp-teal pointer-events-none"></i>
                             <select id="select-lembaga" onchange="handleLembagaChange()" required
-                                class="w-full pl-10 pr-9 py-3 rounded-xl border border-gray-200 bg-white focus:border-dwp-teal focus:ring-2 focus:ring-dwp-teal/20 outline-none text-sm font-medium text-gray-800 transition appearance-none">
+                                class="w-full pl-10 pr-9 py-3 rounded-xl border border-teal-200 bg-white focus:border-dwp-teal focus:ring-2 focus:ring-dwp-teal/20 outline-none text-sm font-medium text-gray-800 transition appearance-none shadow-2xs">
                                 <option value="">-- Pilih Nama Lembaga / Unit Kerja --</option>
                             </select>
                             <i class="fa-solid fa-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs pointer-events-none"></i>
@@ -706,17 +729,17 @@
                     </div>
 
                     <!-- 5. Swafoto Langsung di Lokasi Rapat -->
-                    <div>
-                        <div class="flex items-center justify-between mb-1.5">
-                            <label class="text-xs sm:text-sm font-semibold text-gray-700">
+                    <div class="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-orange-50/55 via-white to-teal-50/45 border border-orange-100/90">
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="text-xs sm:text-sm font-bold text-gray-800">
                                 Swafoto Langsung di Lokasi <span class="text-rose-500">*</span>
                             </label>
-                            <span class="text-[11px] text-dwp-teal font-medium">
-                                <i class="fa-solid fa-shield-check mr-1"></i> Otomatis ber-watermark waktu & lokasi
+                            <span class="text-[11px] text-dwp-teal font-semibold bg-dwp-tealLight/80 px-2.5 py-0.5 rounded-full">
+                                <i class="fa-solid fa-shield-check mr-1"></i> Otomatis ber-watermark
                             </span>
                         </div>
 
-                        <div class="rounded-2xl border-2 border-dashed border-gray-300 bg-gray-50 p-3 sm:p-4 text-center">
+                        <div class="rounded-2xl border-2 border-dashed border-dwp-peach/40 bg-gradient-to-b from-white to-orange-50/40 p-3 sm:p-4 text-center">
                             <div id="camera-idle-state" class="py-3">
                                 <div class="w-14 h-14 rounded-full bg-dwp-tealLight text-dwp-teal flex items-center justify-center mx-auto mb-2.5">
                                     <i class="fa-solid fa-camera text-2xl"></i>
@@ -765,20 +788,20 @@
                     </div>
 
                     <!-- 6. Tanda Tangan Digital -->
-                    <div>
-                        <div class="flex items-center justify-between mb-1.5">
-                            <label class="text-xs sm:text-sm font-semibold text-gray-700">
+                    <div class="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-teal-50/55 via-white to-amber-50/40 border border-teal-100/90">
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="text-xs sm:text-sm font-bold text-gray-800">
                                 Tanda Tangan Digital <span class="text-rose-500">*</span>
                             </label>
                             <button type="button" onclick="clearSignature()"
-                                class="text-xs font-semibold text-rose-600 hover:text-rose-700 flex items-center gap-1 px-2.5 py-1 rounded-lg hover:bg-rose-50 transition cursor-pointer">
+                                class="text-xs font-semibold text-rose-600 hover:text-rose-700 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50/80 hover:bg-rose-100 transition cursor-pointer">
                                 <i class="fa-solid fa-eraser"></i> Hapus TTD
                             </button>
                         </div>
-                        <div class="relative rounded-2xl border-2 border-dashed border-gray-300 bg-gray-50/70 overflow-hidden">
+                        <div class="relative rounded-2xl border-2 border-dashed border-dwp-teal/40 bg-white/90 overflow-hidden shadow-inner">
                             <canvas id="signature-pad" class="w-full h-36 sm:h-40 block"></canvas>
                             <div id="sig-placeholder" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-gray-400 text-xs">
-                                <i class="fa-solid fa-pen-nib text-lg mb-1 opacity-60"></i>
+                                <i class="fa-solid fa-pen-nib text-lg mb-1 text-dwp-teal/60"></i>
                                 <span>Goreskan tanda tangan Anda di kotak ini</span>
                             </div>
                         </div>
@@ -1275,6 +1298,22 @@
                     </div>
 
                     <!-- Daftar Ringkas Master Anggota -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                        <span class="text-xs font-bold text-gray-700">
+                            Daftar Master Anggota (<span id="master-anggota-count">0</span> Data)
+                        </span>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="resetDefaultAnggota()"
+                                class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition cursor-pointer">
+                                <i class="fa-solid fa-rotate-left mr-1"></i> Reset Bawaan (35)
+                            </button>
+                            <button type="button" onclick="clearAllAnggotaData()"
+                                class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer">
+                                <i class="fa-solid fa-trash-can mr-1"></i> Hapus Semua Anggota
+                            </button>
+                        </div>
+                    </div>
+
                     <div class="max-h-64 overflow-y-auto custom-scroll border border-gray-100 rounded-2xl">
                         <table class="w-full text-left border-collapse text-xs">
                             <thead class="sticky top-0 bg-gray-100 text-gray-600 uppercase text-[10px]">
@@ -1283,9 +1322,71 @@
                                     <th class="py-2 px-3">Nama Pegawai</th>
                                     <th class="py-2 px-3">NIP / NIK</th>
                                     <th class="py-2 px-3">Status</th>
+                                    <th class="py-2 px-3 text-center w-14">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="admin-master-tbody" class="divide-y divide-gray-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Upload Excel Nama Sekolah & Titik Koordinat Lokasi Rapat -->
+                <div class="bg-white rounded-3xl shadow-md border border-gray-100 p-4 sm:p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-heading font-bold text-base sm:text-lg text-gray-800 flex items-center gap-2">
+                                <i class="fa-solid fa-map-location-dot text-dwp-peach"></i> Upload & Kelola Titik Koordinat Lokasi Rapat
+                            </h3>
+                            <p class="text-xs text-gray-500">Format kolom Excel: Nama Lokasi / Sekolah, Latitude, Longitude</p>
+                        </div>
+                        <button type="button" onclick="downloadKoordinatExcelTemplate()"
+                            class="min-h-[40px] px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-download"></i> Unduh Template Koordinat
+                        </button>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-gray-50 border border-dashed border-gray-300 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <input type="file" id="excel-koordinat-file" accept=".xlsx,.xls,.csv"
+                            class="w-full sm:flex-1 text-xs text-gray-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-dwp-peach file:text-white hover:file:bg-dwp-peachDark cursor-pointer">
+                        <div class="flex items-center gap-2 w-full sm:w-auto">
+                            <select id="excel-koordinat-mode" class="px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-semibold">
+                                <option value="merge">Tambah / Update Lokasi</option>
+                                <option value="replace">Ganti Semua Lokasi</option>
+                            </select>
+                            <button type="button" onclick="processKoordinatExcelUpload()"
+                                class="px-4 py-2 rounded-xl bg-dwp-teal hover:bg-dwp-tealDark text-white text-xs font-bold shadow-xs transition shrink-0 cursor-pointer">
+                                Import Koordinat
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <span class="text-xs font-bold text-gray-700">
+                            Daftar Titik Koordinat Sekolah / Lokasi (<span id="master-koordinat-count">0</span> Lokasi)
+                        </span>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="resetDefaultKoordinat()"
+                                class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition cursor-pointer">
+                                <i class="fa-solid fa-rotate-left mr-1"></i> Reset Bawaan (33)
+                            </button>
+                            <button type="button" onclick="clearAllKoordinatData()"
+                                class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer">
+                                <i class="fa-solid fa-trash-can mr-1"></i> Hapus Semua Lokasi
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="max-h-64 overflow-y-auto custom-scroll border border-gray-100 rounded-2xl">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead class="sticky top-0 bg-gray-100 text-gray-600 uppercase text-[10px]">
+                                <tr>
+                                    <th class="py-2 px-3">Nama Sekolah / Lokasi Rapat</th>
+                                    <th class="py-2 px-3">Latitude</th>
+                                    <th class="py-2 px-3">Longitude</th>
+                                    <th class="py-2 px-3 text-center w-14">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-koordinat-tbody" class="divide-y divide-gray-100"></tbody>
                         </table>
                     </div>
                 </div>
@@ -1766,9 +1867,9 @@
     <!-- =====================================================================
          FOOTER RESMI
     ====================================================================== -->
-    <footer class="no-print bg-white border-t border-gray-200 py-4 px-4 text-center text-xs text-gray-500 mt-auto">
-        <p class="font-semibold text-gray-700">Dharma Wanita Persatuan Kecamatan Klampis</p>
-        <p class="text-[11px] text-gray-400 mt-0.5">Sistem Kehadiran Digital & Surat Tugas Kedinasan • Kabupaten Bangkalan</p>
+    <footer class="no-print bg-gradient-to-r from-dwp-tealDark via-dwp-teal to-dwp-peachDark text-white py-4 px-4 text-center text-xs mt-auto border-t-2 border-dwp-gold">
+        <p class="font-bold tracking-wide text-amber-200">Dharma Wanita Persatuan Kecamatan Klampis</p>
+        <p class="text-[11px] text-teal-100 mt-0.5">Sistem Kehadiran Digital & Surat Tugas Kedinasan • Kabupaten Bangkalan</p>
     </footer>
 
     <!-- =====================================================================
@@ -1883,6 +1984,7 @@
         let eventsList = [];
         let attendanceList = [];
         let membersList = [];
+        let locationsList = [];
         let activePrimaryEvent = null;
         let isAdminLoggedIn = false;
         let isTestMode = false;
@@ -1969,6 +2071,17 @@
                         renderAdminMasterTable();
                     }
                 }, (err) => console.warn("Members snapshot:", err));
+
+                onSnapshot(collection(db, "artifacts", APP_NS, "public", "data", "locations"), (snap) => {
+                    const cloudLoc = [];
+                    snap.forEach(d => cloudLoc.push(d.data()));
+                    if (cloudLoc.length > 0) {
+                        locationsList = cloudLoc;
+                        localStorage.setItem("dwp_locations_v3", JSON.stringify(locationsList));
+                        populateSchoolPresetDropdown();
+                        renderAdminKoordinatTable();
+                    }
+                }, (err) => console.warn("Locations snapshot:", err));
             } catch (e) {
                 console.warn("Snapshot error:", e);
             }
@@ -1985,9 +2098,18 @@
 
             try {
                 const savedMembers = JSON.parse(localStorage.getItem("dwp_members_v3"));
-                membersList = (Array.isArray(savedMembers) && savedMembers.length > 0) ? savedMembers : [...DEFAULT_MEMBERS];
+                membersList = Array.isArray(savedMembers) ? savedMembers : [...DEFAULT_MEMBERS];
             } catch (e) {
                 membersList = [...DEFAULT_MEMBERS];
+            }
+
+            try {
+                const savedLocations = JSON.parse(localStorage.getItem("dwp_locations_v3"));
+                locationsList = Array.isArray(savedLocations)
+                    ? savedLocations
+                    : SCHOOL_COORDINATES.map((loc, idx) => ({ id: `loc-${idx + 1}`, ...loc }));
+            } catch (e) {
+                locationsList = SCHOOL_COORDINATES.map((loc, idx) => ({ id: `loc-${idx + 1}`, ...loc }));
             }
 
             const todayStr = new Date().toISOString().split("T")[0];
@@ -2026,6 +2148,8 @@
 
             populateSchoolPresetDropdown();
             populateLembagaDropdown();
+            renderAdminMasterTable();
+            renderAdminKoordinatTable();
             syncActiveEventAndRender();
             applyTestModeUI();
             applySettingsToForms();
@@ -2872,6 +2996,7 @@
             populateAdminEventSelects();
             renderAdminRekap();
             renderAdminMasterTable();
+            renderAdminKoordinatTable();
             showToast("Selamat datang di Panel Super Admin DWP Klampis.");
         }
 
@@ -2901,8 +3026,8 @@
         function populateSchoolPresetDropdown() {
             const sel = document.getElementById("ev-preset-lokasi");
             if (!sel) return;
-            sel.innerHTML = `<option value="">-- Pilih Lokasi Sekolah / Instansi dari Database (${SCHOOL_COORDINATES.length} Lokasi) --</option>`;
-            SCHOOL_COORDINATES.forEach((loc, idx) => {
+            sel.innerHTML = `<option value="">-- Pilih Lokasi Sekolah / Instansi dari Database (${locationsList.length} Lokasi) --</option>`;
+            locationsList.forEach((loc, idx) => {
                 const opt = document.createElement("option");
                 opt.value = idx;
                 opt.textContent = `${loc.nama} (${loc.lat}, ${loc.lng})`;
@@ -2913,7 +3038,7 @@
         window.applySchoolCoordinatePreset = function() {
             const idx = document.getElementById("ev-preset-lokasi").value;
             if (idx === "") return;
-            const loc = SCHOOL_COORDINATES[parseInt(idx, 10)];
+            const loc = locationsList[parseInt(idx, 10)];
             if (loc) {
                 document.getElementById("ev-tempat").value = loc.nama;
                 document.getElementById("ev-lat").value = loc.lat;
@@ -3388,6 +3513,11 @@
                     }
 
                     if (mode === "replace") {
+                        if (db) {
+                            for (const oldM of membersList) {
+                                try { await deleteDoc(doc(db, "artifacts", APP_NS, "public", "data", "members", oldM.id)); } catch (e) {}
+                            }
+                        }
                         membersList = imported;
                     } else {
                         const map = new Map();
@@ -3398,11 +3528,12 @@
 
                     localStorage.setItem("dwp_members_v3", JSON.stringify(membersList));
                     if (db) {
-                        for (const m of imported) {
+                        for (const m of membersList) {
                             try { await setDoc(doc(db, "artifacts", APP_NS, "public", "data", "members", m.id), m); } catch (e) {}
                         }
                     }
                     populateLembagaDropdown();
+                    populateAdminEventSelects();
                     renderAdminMasterTable();
                     fileInput.value = "";
                     showToast(`Berhasil mengimpor ${imported.length} data anggota DWP!`);
@@ -3415,19 +3546,231 @@
 
         function renderAdminMasterTable() {
             const tbody = document.getElementById("admin-master-tbody");
+            const countEl = document.getElementById("master-anggota-count");
+            if (countEl) countEl.textContent = membersList.length;
             if (!tbody) return;
             tbody.innerHTML = "";
+            if (membersList.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-5 text-center text-gray-400">Belum ada data master anggota. Silakan import Excel atau klik Reset Bawaan.</td></tr>`;
+                return;
+            }
             membersList.forEach(m => {
                 const tr = document.createElement("tr");
+                tr.className = "hover:bg-gray-50";
                 tr.innerHTML = `
                     <td class="py-2 px-3 font-medium text-gray-700">${escapeHtml(m.lembaga)}</td>
                     <td class="py-2 px-3 font-bold text-gray-800">${escapeHtml(m.nama)}</td>
                     <td class="py-2 px-3 font-mono text-[11px] text-gray-600">${escapeHtml(m.nip || m.nik || "-")}</td>
                     <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-full bg-teal-50 text-dwp-teal font-semibold text-[10px]">${escapeHtml(m.statusKepegawaian || "-")}</span></td>
+                    <td class="py-2 px-3 text-center">
+                        <button type="button" onclick="deleteMasterAnggota('${m.id}')" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition cursor-pointer" title="Hapus Anggota">
+                            <i class="fa-solid fa-trash text-[11px]"></i>
+                        </button>
+                    </td>
                 `;
                 tbody.appendChild(tr);
             });
         }
+
+        window.deleteMasterAnggota = async function(id) {
+            membersList = membersList.filter(m => m.id !== id);
+            localStorage.setItem("dwp_members_v3", JSON.stringify(membersList));
+            if (db) {
+                try { await deleteDoc(doc(db, "artifacts", APP_NS, "public", "data", "members", id)); } catch (e) {}
+            }
+            populateLembagaDropdown();
+            populateAdminEventSelects();
+            renderAdminMasterTable();
+            showToast("Data anggota berhasil dihapus.");
+        };
+
+        window.clearAllAnggotaData = async function() {
+            if (membersList.length === 0) return showToast("Data anggota sudah kosong.");
+            const oldList = [...membersList];
+            membersList = [];
+            localStorage.setItem("dwp_members_v3", JSON.stringify(membersList));
+            if (db) {
+                for (const m of oldList) {
+                    try { await deleteDoc(doc(db, "artifacts", APP_NS, "public", "data", "members", m.id)); } catch (e) {}
+                }
+            }
+            populateLembagaDropdown();
+            populateAdminEventSelects();
+            renderAdminMasterTable();
+            showToast("Seluruh data master anggota berhasil dihapus.");
+        };
+
+        window.resetDefaultAnggota = async function() {
+            const oldList = [...membersList];
+            membersList = [...DEFAULT_MEMBERS];
+            localStorage.setItem("dwp_members_v3", JSON.stringify(membersList));
+            if (db) {
+                for (const m of oldList) {
+                    try { await deleteDoc(doc(db, "artifacts", APP_NS, "public", "data", "members", m.id)); } catch (e) {}
+                }
+                for (const m of membersList) {
+                    try { await setDoc(doc(db, "artifacts", APP_NS, "public", "data", "members", m.id), m); } catch (e) {}
+                }
+            }
+            populateLembagaDropdown();
+            populateAdminEventSelects();
+            renderAdminMasterTable();
+            showToast("Data master anggota dikembalikan ke 35 data bawaan DWP Klampis.");
+        };
+
+        // =====================================================================
+        // KELOLA & UPLOAD EXCEL TITIK KOORDINAT SEKOLAH / LOKASI RAPAT
+        // =====================================================================
+        window.downloadKoordinatExcelTemplate = function() {
+            const sample = [
+                {
+                    "Nama Lokasi": "KANTOR KECAMATAN KLAMPIS (AULA)",
+                    "Latitude": -6.906800,
+                    "Longitude": 112.846500
+                },
+                {
+                    "Nama Lokasi": "UPTD SDN KLAMPIS BARAT",
+                    "Latitude": -6.905980,
+                    "Longitude": 112.844850
+                }
+            ];
+            const ws = XLSX.utils.json_to_sheet(sample);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Template_Koordinat_Lokasi");
+            XLSX.writeFile(wb, "Template_Koordinat_Lokasi_DWP_Klampis.xlsx");
+        };
+
+        window.processKoordinatExcelUpload = function() {
+            const fileInput = document.getElementById("excel-koordinat-file");
+            if (!fileInput.files || fileInput.files.length === 0) {
+                return showToast("Pilih file Excel koordinat (.xlsx / .xls) terlebih dahulu.", true);
+            }
+            const mode = document.getElementById("excel-koordinat-mode").value;
+            const reader = new FileReader();
+            reader.onload = async (evt) => {
+                try {
+                    const wb = XLSX.read(evt.target.result, { type: "binary" });
+                    const sheet = wb.Sheets[wb.SheetNames[0]];
+                    const rows = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+                    if (rows.length === 0) return showToast("File Excel koordinat kosong.", true);
+
+                    const imported = rows.map((r, i) => {
+                        const nama = String(r["Nama Lokasi"] || r["Nama Sekolah"] || r["Tempat"] || r["Nama"] || "").trim();
+                        const lat = parseFloat(String(r["Latitude"] || r["Lat"] || "").replace(",", "."));
+                        const lng = parseFloat(String(r["Longitude"] || r["Lng"] || r["Long"] || "").replace(",", "."));
+                        if (!nama || isNaN(lat) || isNaN(lng)) return null;
+                        return {
+                            id: `loc-imp-${Date.now()}-${i}`,
+                            nama,
+                            lat,
+                            lng
+                        };
+                    }).filter(Boolean);
+
+                    if (imported.length === 0) {
+                        return showToast("Tidak ada baris valid. Pastikan kolom 'Nama Lokasi', 'Latitude', dan 'Longitude' benar.", true);
+                    }
+
+                    if (mode === "replace") {
+                        if (db) {
+                            for (const oldLoc of locationsList) {
+                                try { await deleteDoc(doc(db, "artifacts", APP_NS, "public", "data", "locations", oldLoc.id)); } catch (e) {}
+                            }
+                        }
+                        locationsList = imported;
+                    } else {
+                        const map = new Map();
+                        locationsList.forEach(l => map.set(l.nama.toLowerCase(), l));
+                        imported.forEach(l => map.set(l.nama.toLowerCase(), l));
+                        locationsList = Array.from(map.values());
+                    }
+
+                    localStorage.setItem("dwp_locations_v3", JSON.stringify(locationsList));
+                    if (db) {
+                        for (const loc of locationsList) {
+                            try { await setDoc(doc(db, "artifacts", APP_NS, "public", "data", "locations", loc.id), loc); } catch (e) {}
+                        }
+                    }
+                    populateSchoolPresetDropdown();
+                    renderAdminKoordinatTable();
+                    fileInput.value = "";
+                    showToast(`Berhasil mengimpor ${imported.length} titik koordinat lokasi!`);
+                } catch (err) {
+                    showToast("Gagal membaca file Excel koordinat.", true);
+                }
+            };
+            reader.readAsBinaryString(fileInput.files[0]);
+        };
+
+        function renderAdminKoordinatTable() {
+            const tbody = document.getElementById("admin-koordinat-tbody");
+            const countEl = document.getElementById("master-koordinat-count");
+            if (countEl) countEl.textContent = locationsList.length;
+            if (!tbody) return;
+            tbody.innerHTML = "";
+            if (locationsList.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="py-5 text-center text-gray-400">Belum ada data titik koordinat lokasi. Silakan import Excel atau klik Reset Bawaan.</td></tr>`;
+                return;
+            }
+            locationsList.forEach(loc => {
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-gray-50";
+                tr.innerHTML = `
+                    <td class="py-2 px-3 font-bold text-gray-800">${escapeHtml(loc.nama)}</td>
+                    <td class="py-2 px-3 font-mono text-[11px] text-gray-600">${loc.lat}</td>
+                    <td class="py-2 px-3 font-mono text-[11px] text-gray-600">${loc.lng}</td>
+                    <td class="py-2 px-3 text-center">
+                        <button type="button" onclick="deleteMasterKoordinat('${loc.id}')" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition cursor-pointer" title="Hapus Lokasi">
+                            <i class="fa-solid fa-trash text-[11px]"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        window.deleteMasterKoordinat = async function(id) {
+            locationsList = locationsList.filter(l => l.id !== id);
+            localStorage.setItem("dwp_locations_v3", JSON.stringify(locationsList));
+            if (db) {
+                try { await deleteDoc(doc(db, "artifacts", APP_NS, "public", "data", "locations", id)); } catch (e) {}
+            }
+            populateSchoolPresetDropdown();
+            renderAdminKoordinatTable();
+            showToast("Titik koordinat lokasi berhasil dihapus.");
+        };
+
+        window.clearAllKoordinatData = async function() {
+            if (locationsList.length === 0) return showToast("Data koordinat lokasi sudah kosong.");
+            const oldList = [...locationsList];
+            locationsList = [];
+            localStorage.setItem("dwp_locations_v3", JSON.stringify(locationsList));
+            if (db) {
+                for (const loc of oldList) {
+                    try { await deleteDoc(doc(db, "artifacts", APP_NS, "public", "data", "locations", loc.id)); } catch (e) {}
+                }
+            }
+            populateSchoolPresetDropdown();
+            renderAdminKoordinatTable();
+            showToast("Seluruh data titik koordinat lokasi berhasil dihapus.");
+        };
+
+        window.resetDefaultKoordinat = async function() {
+            const oldList = [...locationsList];
+            locationsList = SCHOOL_COORDINATES.map((loc, idx) => ({ id: `loc-${idx + 1}`, ...loc }));
+            localStorage.setItem("dwp_locations_v3", JSON.stringify(locationsList));
+            if (db) {
+                for (const loc of oldList) {
+                    try { await deleteDoc(doc(db, "artifacts", APP_NS, "public", "data", "locations", loc.id)); } catch (e) {}
+                }
+                for (const loc of locationsList) {
+                    try { await setDoc(doc(db, "artifacts", APP_NS, "public", "data", "locations", loc.id), loc); } catch (e) {}
+                }
+            }
+            populateSchoolPresetDropdown();
+            renderAdminKoordinatTable();
+            showToast("Data koordinat lokasi dikembalikan ke 33 lokasi bawaan Klampis.");
+        };
 
         window.testServerConnections = async function() {
             const fbBadge = document.getElementById("fb-diag-badge");
